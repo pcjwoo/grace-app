@@ -10,6 +10,8 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
   unless the Run Sheet changes them.
 - The next line is titled `### Birthday celebration & Welcome Card (84576)`, exactly so. Birthday names go under it as a
   `- ` list, so they open when the title is tapped. Replace the names each week, and leave it empty when there are none.
+- The words in quotation marks after `Passing of the Peace -` in the Run Sheet go on that same line in `bulletin.md`, with
+  the quotation marks. The app shows them in small type under the title, in the same row and not as a toggle.
 - Hymns, scripture and other texts open their words first. The outside link sits below the words.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 

@@ -63,7 +63,7 @@ Shine on me, shine on me. *(chorus)*
 
 Words and music by Graham Kendrick. © 1987 Make Way Music (admin. by Music Services). CCLI Song No. 30426.
 
-### Passing of the Peace
+### Passing of the Peace - “Are you following the star?”
 
 ### Children’s Time
 
