@@ -13,6 +13,8 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
 - The words in quotation marks after `Passing of the Peace -` in the Run Sheet go on that same line in `bulletin.md`, with
   the quotation marks. The app shows them in small type under the title, in the same row and not as a toggle.
 - The name after `Children’s Time -` in the Run Sheet goes on that line and shows the same way, without quotation marks.
+- The Run Sheet's `Pastoral Prayer & The Lord’s Prayer` is titled just `### The Lord’s Prayer`, with the Lord's Prayer
+  under it. Leave the pastoral prayer out.
 - Hymns, scripture and other texts open their words first. The outside link sits below the words.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 

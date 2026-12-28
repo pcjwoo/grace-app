@@ -71,7 +71,7 @@ Words and music by Graham Kendrick. © 1987 Make Way Music (admin. by Music Serv
 
 ### Prayers of the People
 
-### Pastoral Prayer & The Lord’s Prayer
+### The Lord’s Prayer
 
 And we ask this with the prayer our Lord, Jesus Christ taught us:
 
