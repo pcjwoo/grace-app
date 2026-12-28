@@ -40,14 +40,16 @@ The leader reads this line.
 
 - `##` starts a part of the service. `###` starts one line of the order.
 - Text under a `###` line opens when someone taps it. Leave it empty if there is nothing to read.
+- `####` adds a small heading inside that text, such as the parts of Holy Communion.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
 - Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
 
 ### Links the app adds for you
 
-- **Hymns.** Start with the number after the dash (`Hymn - 219 What Child Is This`). Numbers up to 862 open the
+- **Hymns.** Start with the number after the dash (`Hymn - 219 What Child Is This` or `Hymn - UMH 219 - What Child Is This`). Numbers up to 862 open the
   United Methodist Hymnal on Hymnary.org, and 2001 to 2284 open The Faith We Sing. Numbers from 3001 to 3191
-  (Worship & Song) open a Hymnary.org search for the title.
+  (Worship & Song) open a Hymnary.org search for the title. Hymnary.org does not show the words of hymns still under
+  copyright.
 - **Scripture.** A reference after `Scripture Reading -` opens Bible Gateway. Add the version in parentheses, such as
   `(CEB)` or `(NRSVue)`.
 - **Anything else.** Write `[words to tap](https://address)`.

@@ -95,6 +95,8 @@ details[open]>summary{background:var(--blush)}
 .body{padding:1rem 1.25rem 1.4rem}
 .body>:last-child{margin-bottom:0}
 .body p{max-width:34rem}
+.body h3{margin:1.6em 0 .6em;font:400 1.25rem/1.2 var(--display);color:var(--rose-deep)}
+.body h3:first-child{margin-top:0}
 .body ul{margin:0 0 1em;padding-left:1.2rem}
 .body li{margin-bottom:.7rem}
 .verse{padding-left:1.6rem;position:relative}
@@ -247,14 +249,16 @@ details[open]>summary{background:var(--blush)}
   function bodyHTML(lines) {
     return blocks(lines).map(t => {
       if (/^[-•]\s/.test(t)) return `<ul>${bullets(t).map(l => `<li>${inline(l)}</li>`).join('')}</ul>`;
+      const h = t.match(/^####\s+(.+)$/);
+      if (h) return `<h3>${inline(h[1])}</h3>`;
       const v = t.match(/^(\d+)\.\s+([\s\S]+)/);
       return v ? `<p class="verse"><b class="v">${v[1]}</b>${inline(v[2])}</p>` : `<p>${inline(t)}</p>`;
     }).join('');
   }
 
-  /* A detail that starts with a hymn number, e.g. "220 Angels from the Realms of Glory" */
+  /* A detail that starts with a hymn number, e.g. "220 Angels from the Realms of Glory" or "UMH 220 - Angels ..." */
   function hymn(detail) {
-    const m = detail.match(/^(?:UMH|TFWS|FWS|W&S|WS)?\s*#?(\d{2,4})\s+(.+)$/i);
+    const m = detail.match(/^(?:UMH|TFWS|FWS|W&S|WS)?\s*#?(\d{2,4})\s+(?:[-–—:]\s*)?(.+)$/i);
     if (!m) return null;
     const n = +m[1], title = m[2];
     if (n >= 57 && n <= 862) return {n, title, book: 'United Methodist Hymnal', url: `https://hymnary.org/hymn/UMH/${n}`};
@@ -280,7 +284,7 @@ details[open]>summary{background:var(--blush)}
       : `<span class="name">${esc(it.name)}</span>`;
     const num = h ? `<span class="num" title="${esc(h.book)}">${h.n}</span>` : '';
     const body = bodyHTML(it.lines);
-    const link = h ? {url: h.url, text: 'Words and music on Hymnary.org', hint: h.book}
+    const link = h ? {url: h.url, text: 'Find this hymn on Hymnary.org', hint: h.book}
       : s ? {url: s.url, text: `Read ${s.ref}`, hint: s.version} : null;
     if (body) {
       const more = link ? `<p><a class="btn" ${attrs(link.url)}>${esc(link.text)}${icon('link')}</a></p>` : '';
