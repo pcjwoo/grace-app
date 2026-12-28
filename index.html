@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grace UMC Rockford</title>
+<meta name="description" content="Sunday bulletin, prayer requests, giving and contact information for Grace United Methodist Church, Rockford, Illinois.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Abril Fatface";src:url(assets/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/figtree-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/figtree-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url(assets/figtree-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ink:#353334; --soft:#676364; --char:#434142; --rose:#e3a5a1; --rose-deep:#93404a;
+  --blush:#f8eceb; --mist:#f3f2f2; --line:#dfdbdb; --tabs:4.25rem;
+  --display:"Abril Fatface",Georgia,serif;
+  --text:"Figtree",Verdana,sans-serif;
+}
+html{font-size:106.25%;-webkit-text-size-adjust:100%}
+html[data-size="1"]{font-size:122%}
+html[data-size="2"]{font-size:140%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.55 var(--text)}
+#app{max-width:40rem;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;
+  padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 1.5rem)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:var(--rose-deep)}
+svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--rose-deep);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.pad{padding-inline:1.25rem}
+
+/* top of each screen */
+.brand{padding:1.1rem 1.25rem .9rem}
+.brand img{display:block;width:min(17rem,82%);height:auto}
+.hero{background:var(--char);color:#fff;padding:1.6rem 1.25rem 1.7rem}
+.hero p{margin:0}
+.hero .when{color:var(--rose);font-weight:700}
+.hero h1{font-size:2.35rem;margin:.35rem 0 .5rem}
+.hero .weekly{margin-top:1.2rem;color:#e6e2e2}
+.hero .btn{margin-top:1.3rem;background:var(--rose);color:#2c2a2b}
+.head{padding:1.6rem 1.25rem 1.1rem}
+.head h1{font-size:2rem}
+.head p{margin:.45rem 0 0;color:var(--soft)}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:.55rem 1.15rem;border:0;border-radius:.6rem;
+  background:var(--rose-deep);color:#fff;font:700 1rem/1.25 var(--text);text-decoration:none;cursor:pointer}
+.btn svg{width:1.15rem;height:1.15rem}
+.btn:hover{filter:brightness(1.07)}
+
+/* home shortcuts */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.tiles a{display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;min-height:6.4rem;padding:1rem 1.25rem;background:#fff;color:var(--ink);font-weight:700;line-height:1.25;text-decoration:none}
+.tiles a:hover{background:var(--blush)}
+.tiles svg{color:var(--rose-deep)}
+
+.block{padding:1.9rem 1.25rem 0}
+.block h2{font-size:1.5rem;margin-bottom:.8rem}
+.news{list-style:none;margin:0;padding:0}
+.news li{padding:.8rem 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0;padding-top:0}
+
+.everyone{margin:2.2rem 1.25rem 0;padding-top:1.1rem;border-top:6px solid;
+  border-image:linear-gradient(90deg,#ec1c40 0 16.6%,#f37d20 0 33.3%,#f5d800 0 50%,#00ab4e 0 66.6%,#5d56a5 0 83.3%,#92278f 0) 1}
+.everyone h2{font-size:1.5rem;margin-bottom:.5rem}
+
+/* order of worship */
+.tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 1.25rem;font-size:16px;white-space:nowrap;background:#fff;border-block:1px solid var(--line)}
+.tools span{color:var(--soft)}
+.tools button{min-width:46px;min-height:46px;padding:3px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1 var(--text);cursor:pointer}
+.tools button:hover{background:var(--blush)}
+.tools button:disabled{color:#a5a0a1;cursor:default;background:#fff}
+.tools .big{font-size:22px}
+.tools #all{margin-left:auto}
+.part h2{padding:2rem 1.25rem .6rem;font-size:1.7rem;color:var(--rose-deep)}
+.item{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:.9rem;min-height:3.6rem;padding:.7rem 1.25rem;color:inherit;text-decoration:none;list-style:none}
+summary.row,a.row{cursor:pointer}
+summary.row::-webkit-details-marker{display:none}
+summary.row:hover,a.row:hover{background:var(--blush)}
+.row .name{flex:1;min-width:0;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.row small{display:block;font-size:.88rem;font-weight:400;color:var(--soft)}
+.row .num{font:400 1.75rem/1 var(--display)}
+.row>svg{width:1.2rem;height:1.2rem;color:var(--soft)}
+summary .chev{transition:transform .15s}
+details[open]>summary .chev{transform:rotate(180deg)}
+details[open]>summary{background:var(--blush)}
+.body{padding:1rem 1.25rem 1.4rem}
+.body>:last-child{margin-bottom:0}
+.body p{max-width:34rem}
+.body ul{margin:0 0 1em;padding-left:1.2rem}
+.body li{margin-bottom:.7rem}
+.verse{padding-left:1.6rem;position:relative}
+.verse b.v{position:absolute;left:0;color:var(--rose-deep)}
+
+/* link lists */
+.list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.list li{border-top:1px solid var(--line)}
+.church{display:block;width:min(20rem,86%);height:auto;margin:0 auto;padding:1.8rem 0 1.5rem}
+.prayer{font-weight:700}
+
+/* tab bar */
+.tabs{position:fixed;z-index:3;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{display:flex;max-width:40rem;margin:0 auto}
+.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;height:var(--tabs);
+  color:var(--soft);font-size:clamp(11px,.78rem,15px);line-height:1.2;text-decoration:none;border-top:3px solid transparent}
+.tabs a[aria-current]{color:var(--rose-deep);font-weight:700;border-top-color:var(--rose-deep)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M12 11v5M10 13h4"/></symbol>
+  <symbol id="i-bulletin" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6C7 18.100 10 18.600 12 20c2-1.400 5-1.900 8.500-1.700V4.700C17 4.500 14 5 12 6.500ZM12 6.500V20"/></symbol>
+  <symbol id="i-prayer" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z"/></symbol>
+  <symbol id="i-give" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.500h18V11H3zM12 7.500V20M12 7.500S11 3.500 8.500 3.500a2 2 0 0 0 0 4H12Zm0 0s1-4 3.500-4a2 2 0 0 1 0 4H12Z"/></symbol>
+  <symbol id="i-connect" viewBox="0 0 24 24"><path d="M12 21s-6.500-6-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 15 12 21 12 21Z"/><circle cx="12" cy="9.800" r="2.300"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM10 9v6l5-3z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.300"/><path d="M2.800 19.500c.3-3.800 2.900-6 6.200-6s5.900 2.200 6.200 6M15.500 5a3.200 3.200 0 0 1 0 6.200M17.800 14c2 .8 3.200 2.700 3.400 5.500"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M8 5h11v11M19 5 5 19"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2 1.500a12 12 0 0 0 5 5l1.500-2 5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM3.500 6 12 13l8.500-7"/></symbol>
+</svg>
+
+<div id="app">
+  <main>
+    <section data-view="home">
+      <div class="brand"><img src="assets/logo.png" width="900" height="149" alt="Grace United Methodist Church"></div>
+      <div class="hero" id="hero"></div>
+      <nav class="tiles" id="tiles" aria-label="Shortcuts"></nav>
+      <div class="block" id="news" hidden><h2>Announcements</h2><ul class="news"></ul></div>
+      <div class="everyone">
+        <h2>Grace is for everyone</h2>
+        <p>No matter where you are on your life journey, we welcome you! We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say “we welcome everyone,” that means <strong>everyone</strong>!</p>
+      </div>
+    </section>
+
+    <section data-view="bulletin" hidden>
+      <div class="head" id="bhead"></div>
+      <div class="tools">
+        <span>Text size</span>
+        <button id="smaller" aria-label="Smaller text">A</button>
+        <button id="larger" class="big" aria-label="Larger text">A</button>
+        <button id="all" aria-pressed="false">Open all</button>
+      </div>
+      <div id="order"></div>
+    </section>
+
+    <section data-view="prayer" hidden>
+      <div class="head">
+        <h1>How can we pray for you?</h1>
+        <p>Share a joy or a concern with your church family.</p>
+      </div>
+      <div class="pad" id="prayer"></div>
+      <div class="block">
+        <h2>The Lord’s Prayer</h2>
+        <p class="prayer">Our Father, who art in heaven,<br>hallowed be thy name; thy kingdom come;<br>thy will be done on earth as it is in heaven.<br>Give us this day our daily bread;<br>and forgive us our trespasses<br>as we forgive those who trespass against us;<br>and lead us not into temptation, but deliver us from evil.<br>For thine is the kingdom, and the power,<br>and the glory forever. Amen.</p>
+      </div>
+    </section>
+
+    <section data-view="give" hidden>
+      <div class="head">
+        <h1>Give</h1>
+        <p>Thank you for your generous giving and continued support.</p>
+      </div>
+      <ul class="list" id="give"></ul>
+      <div class="block"><p>You can also give in person during worship.</p></div>
+    </section>
+
+    <section data-view="connect" hidden>
+      <img class="church" src="assets/church.png" width="720" height="408" alt="Drawing of the Grace United Methodist Church building">
+      <ul class="list">
+        <li><a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Grace+United+Methodist+Church%2C+3555+McFarland+Road%2C+Rockford%2C+IL+61114" target="_blank" rel="noopener"><svg><use href="#i-connect"/></svg><span class="name">3555 McFarland Road<small>Rockford, IL 61114</small></span></a></li>
+        <li><a class="row" href="tel:+18156374561"><svg><use href="#i-phone"/></svg><span class="name">815-637-4561<small>Church office</small></span></a></li>
+        <li><a class="row" href="mailto:office-graceumcrockford@comcast.net"><svg><use href="#i-mail"/></svg><span class="name">Email the office<small>office-graceumcrockford@comcast.net</small></span></a></li>
+      </ul>
+      <ul class="list" id="connect" style="border-top:0"></ul>
+      <div class="block">
+        <h2>Our mission</h2>
+        <p>As Grace United Methodist Church family, we form disciples of Jesus Christ, who are empowered by the Holy Spirit, and we <strong>Love Boldly, Serve Joyfully, and Lead Courageously</strong> in our local communities and worldwide connections.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main"><div>
+    <a href="#home"><svg><use href="#i-home"/></svg>Home</a>
+    <a href="#bulletin"><svg><use href="#i-bulletin"/></svg>Bulletin</a>
+    <a href="#prayer"><svg><use href="#i-prayer"/></svg>Prayer</a>
+    <a href="#give"><svg><use href="#i-give"/></svg>Give</a>
+    <a href="#connect"><svg><use href="#i-connect"/></svg>Connect</a>
+  </div></nav>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const SITE = 'https://graceumcrockford.org';
+  const BIBLE = 'NRSVUE';                       // used when the bulletin does not name a version
+
+  /* ---------- small helpers ---------- */
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const icon = (n, c = '') => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const safe = u => /^(https?:|mailto:|tel:|#)/i.test(u) ? u : '#';
+  const attrs = u => `href="${safe(u)}"` + (/^http/i.test(u) ? ' target="_blank" rel="noopener"' : '');
+  const inline = s => esc(s)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a ${attrs(u)}>${t}</a>`)
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([\s\S]+?)\*/g, '<em>$1</em>')
+    .replace(/\(\d{3}\)\s?\d{3}-\d{4}/g, p => `<a href="tel:+1${p.replace(/\D/g, '')}" style="white-space:nowrap">${p}</a>`)
+    .replace(/\n/g, '<br>');
+
+  /* ---------- bulletin.md ---------- */
+  function parseBulletin(text) {
+    const b = {title: '', meta: {}, parts: []};
+    let part, item;
+    for (const line of text.replace(/\r/g, '').split('\n')) {
+      let m;
+      if (m = line.match(/^###\s+(.+)/)) {
+        if (!part) b.parts.push(part = {name: '', items: []});
+        const [name, ...rest] = m[1].trim().split(/\s+[-–—]\s+/);
+        part.items.push(item = {name, detail: rest.join(' – '), lines: []});
+      } else if (m = line.match(/^##\s+(.+)/)) {
+        b.parts.push(part = {name: m[1].trim(), items: []}); item = null;
+      } else if (m = line.match(/^#\s+(.+)/)) {
+        b.title = m[1].trim();
+      } else if (item) {
+        item.lines.push(line.trimEnd());
+      } else if (!part && (m = line.match(/^(\w+):\s*(.+)/))) {
+        b.meta[m[1].toLowerCase()] = m[2].trim();
+      }
+    }
+    return b;
+  }
+
+  const blocks = lines => lines.join('\n').trim().split(/\n\s*\n/).filter(Boolean);
+  const bullets = t => t.split(/\n(?=[-•]\s)/).map(l => l.replace(/^[-•]\s+/, ''));
+  function bodyHTML(lines) {
+    return blocks(lines).map(t => {
+      if (/^[-•]\s/.test(t)) return `<ul>${bullets(t).map(l => `<li>${inline(l)}</li>`).join('')}</ul>`;
+      const v = t.match(/^(\d+)\.\s+([\s\S]+)/);
+      return v ? `<p class="verse"><b class="v">${v[1]}</b>${inline(v[2])}</p>` : `<p>${inline(t)}</p>`;
+    }).join('');
+  }
+
+  /* A detail that starts with a hymn number, e.g. "220 Angels from the Realms of Glory" */
+  function hymn(detail) {
+    const m = detail.match(/^(?:UMH|TFWS|FWS|W&S|WS)?\s*#?(\d{2,4})\s+(.+)$/i);
+    if (!m) return null;
+    const n = +m[1], title = m[2];
+    if (n >= 57 && n <= 862) return {n, title, book: 'United Methodist Hymnal', url: `https://hymnary.org/hymn/UMH/${n}`};
+    if (n >= 2001 && n <= 2284) return {n, title, book: 'The Faith We Sing', url: `https://hymnary.org/hymn/FWS/${n}`};
+    if (n >= 3001 && n <= 3191) return {n, title, book: 'Worship & Song', url: `https://hymnary.org/search?qu=${encodeURIComponent(title)}`};
+    return null;
+  }
+  /* A Bible reference, e.g. "Luke 2:22-40 (NRSVue)" */
+  function bible(detail) {
+    const m = detail.match(/^((?:[1-3]\s)?[A-Z][A-Za-z ]+\s\d[\d:,;\s–-]*[a-c]?)\s*(?:\(([^)]+)\))?$/);
+    if (!m) return null;
+    const ref = m[1].trim();
+    return {ref: ref.replace(/-/g, '–'), version: m[2] || '',
+      url: `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g, '-'))}&version=${encodeURIComponent((m[2] || BIBLE).toUpperCase())}`};
+  }
+
+  function itemHTML(it) {
+    const h = hymn(it.detail);
+    const s = !h && /scripture|reading|psalm|gospel|epistle|lesson/i.test(it.name) ? bible(it.detail) : null;
+    const title = h ? h.title : s ? s.ref : it.detail;
+    const label = title
+      ? `<span class="name"><small>${esc(it.name)}</small>${esc(title)}</span>`
+      : `<span class="name">${esc(it.name)}</span>`;
+    const num = h ? `<span class="num" title="${esc(h.book)}">${h.n}</span>` : '';
+    const body = bodyHTML(it.lines);
+    const link = h ? {url: h.url, text: 'Words and music on Hymnary.org', hint: h.book}
+      : s ? {url: s.url, text: `Read ${s.ref}`, hint: s.version} : null;
+    if (body) {
+      const more = link ? `<p><a class="btn" ${attrs(link.url)}>${esc(link.text)}${icon('link')}</a></p>` : '';
+      return `<details class="item"><summary class="row">${label}${num}${icon('chev', 'chev')}</summary><div class="body">${s ? more + body : body + more}</div></details>`;
+    }
+    if (link) return `<div class="item"><a class="row" ${attrs(link.url)} aria-label="${esc(`${it.name}: ${title}. ${link.text}`)}">${label}${num}${icon('link')}</a></div>`;
+    return `<div class="item"><div class="row">${label}</div></div>`;
+  }
+
+  /* ---------- dates ---------- */
+  function whenLabel(date) {
+    if (isNaN(date)) return '';
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const days = Math.round((date - t) / 864e5);
+    if (days === 0) return 'Today';
+    if (days < 0) return 'Most recent service';
+    return days < 7 ? 'This ' + date.toLocaleDateString('en-US', {weekday: 'long'}) : 'Coming up';
+  }
+
+  /* ---------- links.md ---------- */
+  function parseLinks(text) {
+    const out = {}; let sec;
+    for (const line of text.replace(/\r/g, '').split('\n')) {
+      let m;
+      if (m = line.match(/^##\s+(.+)/)) sec = out[m[1].trim().toLowerCase()] = [];
+      else if (sec && (m = line.match(/^-\s+(?:(\w+):\s+)?\[([^\]]+)\]\(([^)\s]+)\)(?:\s+[-–—]\s+(.+))?/)))
+        sec.push({icon: m[1] || 'link', text: m[2], url: m[3], note: m[4] || ''});
+    }
+    return out;
+  }
+  const linkRow = l => `<li><a class="row" ${attrs(l.url)}><span class="name">${esc(l.text)}${l.note ? `<small>${esc(l.note)}</small>` : ''}</span>${icon('link')}</a></li>`;
+
+  /* ---------- draw ---------- */
+  function drawBulletin(b) {
+    const date = new Date(b.meta.date || NaN);
+    const ref = b.meta.scripture || '';
+    $('#hero').innerHTML = `<p class="when">${esc([whenLabel(date), b.meta.date].filter(Boolean).join(' · '))}</p>
+      <h1>${esc(b.meta.message || b.title)}</h1><p>${esc(ref.replace(/-/g, '–'))}</p>
+      <a class="btn" href="#bulletin">Open the bulletin</a>
+      <p class="weekly">Sunday worship is at 10:00 AM, in person and online.</p>`;
+    $('#bhead').innerHTML = `<h1>${esc(b.title || 'Sunday worship')}</h1><p>${esc(b.meta.date || '')}</p>
+      <p>Tap a line to open its words. Lines in <strong>bold</strong> are spoken together.</p>`;
+    $('#order').innerHTML = b.parts.map(p =>
+      `<section class="part">${p.name ? `<h2>${esc(p.name)}</h2>` : ''}${p.items.map(itemHTML).join('')}</section>`).join('');
+    const news = b.parts.flatMap(p => p.items).find(i => /announcement/i.test(i.name));
+    const list = news ? blocks(news.lines).filter(t => /^[-•]\s/.test(t)).flatMap(bullets) : [];
+    $('#news').hidden = !list.length;
+    $('#news ul').innerHTML = list.map(l => `<li>${inline(l)}</li>`).join('');
+  }
+  function drawLinks(l) {
+    $('#tiles').innerHTML = (l.home || []).map(t => `<a ${attrs(t.url)}>${icon(t.icon)}${esc(t.text)}</a>`).join('');
+    $('#prayer').innerHTML = (l.prayer || []).map(p => `<a class="btn" ${attrs(p.url)}>${esc(p.text)}${icon('link')}</a>`).join(' ');
+    $('#give').innerHTML = (l.give || []).map(linkRow).join('');
+    $('#connect').innerHTML = (l.connect || []).map(linkRow).join('');
+  }
+
+  /* window.GRACE_FILES lets a one-file preview carry the text with it */
+  const read = async f => {
+    if (window.GRACE_FILES) return window.GRACE_FILES[f];
+    const r = await fetch(f, {cache: 'no-cache'});
+    if (!r.ok) throw new Error(`${f}: ${r.status}`);
+    return r.text();
+  };
+  read('bulletin.md').then(parseBulletin).then(drawBulletin).catch(e => {
+    console.error(e);
+    const msg = 'The bulletin did not load. Check your connection, then reload this page.';
+    $('#hero').innerHTML = `<h1>Welcome to Grace</h1><p>${msg}</p>`;
+    $('#bhead').innerHTML = `<h1>Bulletin</h1><p>${msg}</p>`;
+    $('.tools').hidden = true;
+  });
+  read('links.md').then(parseLinks).then(drawLinks).catch(e => {
+    console.error(e);
+    const site = [{text: 'Church website', url: SITE, note: ''}];
+    drawLinks({prayer: [{text: 'Send a prayer request', url: SITE + '/prayers'}], give: site, connect: site});
+  });
+
+  /* ---------- screens ---------- */
+  const views = [...document.querySelectorAll('[data-view]')];
+  function show() {
+    const want = location.hash.slice(1);
+    const id = views.some(v => v.dataset.view === want) ? want : 'home';
+    views.forEach(v => v.hidden = v.dataset.view !== id);
+    document.querySelectorAll('.tabs a').forEach(a =>
+      a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show); show();
+
+  /* ---------- text size, open all ---------- */
+  const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+                 set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
+  let size = Math.min(2, Math.max(0, +store.get('grace-size') || 0));
+  function setSize(n) {
+    size = n; document.documentElement.dataset.size = n; store.set('grace-size', n);
+    $('#smaller').disabled = n === 0; $('#larger').disabled = n === 2;
+  }
+  $('#smaller').onclick = () => setSize(size - 1);
+  $('#larger').onclick = () => setSize(size + 1);
+  setSize(size);
+  $('#all').onclick = e => {
+    const open = e.target.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('#order details').forEach(d => d.open = open);
+    e.target.setAttribute('aria-pressed', open);
+    e.target.textContent = open ? 'Close all' : 'Open all';
+  };
+})();
+</script>
+<noscript><p class="pad">This page needs JavaScript. Visit <a href="https://graceumcrockford.org">graceumcrockford.org</a>.</p></noscript>
+</body>
+</html>

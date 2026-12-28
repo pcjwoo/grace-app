@@ -1,1 +1,72 @@
-# grace-app
+# Grace UMC Rockford app
+
+A small web app for the Sunday bulletin, prayer requests, giving and church links.
+There is nothing to install or build: GitHub Pages serves these files as they are.
+
+| File | What it holds | How often it changes |
+| --- | --- | --- |
+| `bulletin.md` | This Sunday's order of worship and announcements | Every week |
+| `links.md` | The buttons on Home, Prayer, Give and Connect | When a link changes |
+| `index.html` | The app itself | Rarely |
+
+## Update the bulletin each week
+
+1. Open `bulletin.md` on GitHub and click the pencil (Edit).
+2. Replace the text with this week's order, using the format below.
+3. Click **Commit changes**. The app shows the new bulletin a few minutes later.
+
+### Format
+
+```
+# Second Sunday after Christmas
+Date: January 3, 2027
+Message: Sermon title
+Scripture: John 1:1-18
+
+## We Gather
+
+### Opening Hymn - 220 Angels from the Realms of Glory
+
+### Call to Worship
+
+The leader reads this line.
+
+**Everyone reads this line in bold.**
+
+## We Listen
+
+### Scripture Reading - John 1:1-18 (NRSVue)
+```
+
+- `##` starts a part of the service. `###` starts one line of the order.
+- Text under a `###` line opens when someone taps it. Leave it empty if there is nothing to read.
+- `**bold**` is spoken together. `*italic*` is for refrains and instructions.
+- Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
+
+### Links the app adds for you
+
+- **Hymns.** Start with the number after the dash (`Hymn - 219 What Child Is This`). Numbers up to 862 open the
+  United Methodist Hymnal on Hymnary.org, and 2001 to 2284 open The Faith We Sing. Numbers from 3001 to 3191
+  (Worship & Song) open a Hymnary.org search for the title.
+- **Scripture.** A reference after `Scripture Reading -` opens Bible Gateway. Add the version in parentheses, such as
+  `(CEB)` or `(NRSVue)`.
+- **Anything else.** Write `[words to tap](https://address)`.
+
+Only paste hymn words into the bulletin when the hymn is in the public domain or your church license covers posting
+them online. Otherwise leave the text empty and let the link do the work.
+
+## Put the app on the church website
+
+Turn on GitHub Pages first: **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
+
+Then add a code widget to the `/app` page and paste this:
+
+```html
+<iframe src="https://pcjwoo.github.io/grace-app/" title="Grace UMC app"
+  style="display:block;width:100%;max-width:640px;height:85vh;min-height:560px;margin:0 auto;border:0"></iframe>
+```
+
+Add `#bulletin`, `#prayer`, `#give` or `#connect` to the end of the address to open the app on that screen.
+
+To put the app on a phone's home screen, open the GitHub Pages address itself (not the page on the church website)
+and choose **Add to Home Screen**.
