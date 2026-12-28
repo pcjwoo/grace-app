@@ -44,7 +44,8 @@ The leader reads this line.
 - Every week, keep the Mission Statement and the Grace-Style Welcome inside `### Welcome`, each under its own `####`
   heading. They are not separate lines of the order.
 - List birthdays under `### Birthday celebration & Welcome Card (84576)`, one name to a line, each starting with `- `.
-  They open when someone taps the title. With no names, only the title shows.
+  They open when someone taps the title. The app adds the **Register attendance** button below
+  the names.
 - Write the week's words for the Passing of the Peace and the Invitation to the Offering after the dash, in quotation marks:
   `### Passing of the Peace - “Are you following the star?”`. They show in small type under the title, with nothing to tap.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
@@ -73,9 +74,19 @@ Turn on GitHub Pages first: **Settings > Pages > Deploy from a branch > main > /
 Then add a code widget to the `/app` page and paste this:
 
 ```html
+<script>
+addEventListener('message', function (e) {
+  if (e.origin !== 'https://pcjwoo.github.io' || !window.WebPlatform || !WebPlatform.Popups) return;
+  if (e.data === 'grace-app:hello') e.source.postMessage('grace-app:ready', e.origin);
+  else if (e.data && e.data.graceAppPopup > 0) WebPlatform.Popups.show(Number(e.data.graceAppPopup));
+});
+</script>
 <iframe src="https://pcjwoo.github.io/grace-app/" title="Grace UMC app"
   style="display:block; border:0; width:min(100vw, 640px); max-width:none; margin:0 calc(50% - min(50vw, 320px)); height:calc(100vh - 60px); height:calc(100svh - clamp(60px, 10vw, 84px)); min-height:420px;"></iframe>
 ```
+
+The script lets the **Register attendance** button open the website's own form on top of the app. Without it, the button
+opens the Online Worship page instead.
 
 The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the
 widget, with no line breaks (`<br>`) before it.

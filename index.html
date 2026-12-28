@@ -217,6 +217,8 @@ details[open]>summary{background:var(--blush)}
   if (window.self !== window.top) document.documentElement.classList.add('embedded');
 
   const SITE = 'https://graceumcrockford.org';
+  // The church website's "Register Attendance" form is its popup number 17. See "church website popups" below.
+  const ATTENDANCE = {url: SITE + '/online-worship', text: 'Register attendance', popup: 17};
   const BIBLE = 'NRSVUE';                       // used when the bulletin does not name a version
 
   /* ---------- small helpers ---------- */
@@ -301,10 +303,11 @@ details[open]>summary{background:var(--blush)}
     if (s) body = body.replace(/>[^<]+/g, t => t.replace(/(^>|[\s(“‘])(\d{1,3})\s?(?=[^\d\s.,:;–-])/g, '$1<sup>$2</sup>'));
     if (h && !body) body = `<p>Follow along at number ${h.n} in ${/^the/i.test(h.book) ? '' : 'the '}${esc(h.book)}.</p>`;
     const link = h ? {url: h.url, text: 'Find this hymn on Hymnary.org'}
-      : s ? {url: s.url, text: 'Open in Bible Gateway'} : null;
+      : s ? {url: s.url, text: 'Open in Bible Gateway'}
+      : /welcome card/i.test(it.name) ? ATTENDANCE : null;
     // The words always come first; the outside link sits below them.
     if (body || link) {
-      const more = link ? `<p class="more"><a class="btn" ${attrs(link.url)}>${esc(link.text)}${icon('link')}</a></p>` : '';
+      const more = link ? `<p class="more"><a class="btn" ${attrs(link.url)}${link.popup ? ` data-popup="${link.popup}"` : ''}>${esc(link.text)}${icon('link')}</a></p>` : '';
       return `<details class="item"><summary class="row">${label}${num}${icon('chev', 'chev')}</summary><div class="body">${body}${more}</div></details>`;
     }
     return `<div class="item"><div class="row">${label}</div></div>`;
@@ -391,6 +394,26 @@ details[open]>summary{background:var(--blush)}
     scrollTo(0, 0);
   }
   addEventListener('hashchange', show); show();
+
+  /* ---------- church website popups ----------
+     The embed code on the church website answers "hello" and then opens the popup the app asks for.
+     Without that answer the button is an ordinary link to the page that has the form. */
+  let host = '';                                // the church website's address, once it has answered
+  addEventListener('message', e => {
+    if (e.source === window.parent && /^https:\/\/(www\.)?graceumcrockford\.org$/.test(e.origin) && e.data === 'grace-app:ready') host = e.origin;
+  });
+  // Ask again for a while: the website may still be loading its popups when the app starts.
+  (function hello(tries) {
+    if (host || !tries || window.parent === window) return;
+    window.parent.postMessage('grace-app:hello', '*');
+    setTimeout(hello, 500, tries - 1);
+  })(40);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-popup]');
+    if (!a || !host) return;
+    e.preventDefault();
+    window.parent.postMessage({graceAppPopup: +a.dataset.popup}, host);
+  });
 
   /* ---------- text size, open all ---------- */
   const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } },
