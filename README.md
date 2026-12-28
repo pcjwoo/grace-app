@@ -43,6 +43,8 @@ The leader reads this line.
 - `####` adds a small heading inside that text, such as the parts of Holy Communion.
 - Every week, keep the Mission Statement and the Grace-Style Welcome inside `### Welcome`, each under its own `####`
   heading. They are not separate lines of the order.
+- List birthdays under `### Birthday celebration & Welcome Card (84576)`, one name to a line, each starting with `- `.
+  They open when someone taps the title. With no names, only the title shows.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
 - Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
 

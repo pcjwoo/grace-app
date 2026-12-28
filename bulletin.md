@@ -17,7 +17,7 @@ As Grace United Methodist Church family, we form disciples of Jesus Christ, who 
 
 “No matter where you are on your life journey, we welcome you! We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say ‘we welcome everyone,’ that means EVERYONE! because Grace is for EVERYONE!”
 
-### Birthday Celebration & Welcome Card
+### Birthday celebration & Welcome Card (84576)
 
 ### Call to Worship
 

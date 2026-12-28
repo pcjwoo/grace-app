@@ -8,6 +8,8 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
 - `### Welcome` is one line of the order. The Mission Statement and the Grace-Style Welcome go inside it, each under a
   `####` heading, even when the Run Sheet lists them as separate titles. Carry their words over from the week before
   unless the Run Sheet changes them.
+- The next line is titled `### Birthday celebration & Welcome Card (84576)`, exactly so. Birthday names go under it as a
+  `- ` list, so they open when the title is tapped. Replace the names each week, and leave it empty when there are none.
 - Hymns, scripture and other texts open their words first. The outside link sits below the words.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 
