@@ -292,8 +292,8 @@ details[open]>summary{background:var(--blush)}
     const h = hymn(it.detail);
     const s = !h && /scripture|reading|psalm|gospel|epistle|lesson/i.test(it.name) ? bible(it.detail) : null;
     const title = h ? h.title : s ? s.ref : it.detail;
-    // For these two, the week's words sit under the title, in the same row.
-    const below = /passing of the peace|invitation to the offering/i.test(it.name);
+    // For these, the week's words or name sit under the title, in the same row.
+    const below = /passing of the peace|invitation to the offering|children.?s time/i.test(it.name);
     const label = below && /\w/.test(title)
       ? `<span class="name">${esc(it.name)}<small>${esc(title)}</small></span>`
       : title && !below

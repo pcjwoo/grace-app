@@ -65,7 +65,7 @@ Words and music by Graham Kendrick. © 1987 Make Way Music (admin. by Music Serv
 
 ### Passing of the Peace - “Are you following the star?”
 
-### Children’s Time
+### Children’s Time - Dave Holland
 
 ## We Listen
 
