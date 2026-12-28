@@ -46,16 +46,19 @@ The leader reads this line.
 
 ### Links the app adds for you
 
+The words you type open first. The app puts the outside link below them.
+
 - **Hymns.** Start with the number after the dash (`Hymn - 219 What Child Is This` or `Hymn - UMH 219 - What Child Is This`). Numbers up to 862 open the
   United Methodist Hymnal on Hymnary.org, and 2001 to 2284 open The Faith We Sing. Numbers from 3001 to 3191
   (Worship & Song) open a Hymnary.org search for the title. Hymnary.org does not show the words of hymns still under
-  copyright.
-- **Scripture.** A reference after `Scripture Reading -` opens Bible Gateway. Add the version in parentheses, such as
+  copyright. If you leave the words out, the app shows the hymn's number and hymnal instead.
+- **Scripture.** A reference after `Scripture Reading -` links to Bible Gateway. Paste the reading under it, verse
+  numbers included. Add the version in parentheses, such as
   `(CEB)` or `(NRSVue)`.
 - **Anything else.** Write `[words to tap](https://address)`.
 
 Only paste hymn words into the bulletin when the hymn is in the public domain or your church license covers posting
-them online. Otherwise leave the text empty and let the link do the work.
+them online.
 
 ## Put the app on the church website
 
@@ -65,8 +68,11 @@ Then add a code widget to the `/app` page and paste this:
 
 ```html
 <iframe src="https://pcjwoo.github.io/grace-app/" title="Grace UMC app"
-  style="display:block;width:100%;max-width:640px;height:85vh;min-height:560px;margin:0 auto;border:0"></iframe>
+  style="display:block; border:0; width:min(100vw, 640px); max-width:none; margin:0 calc(50% - min(50vw, 320px)); height:calc(100vh - 60px); height:calc(100svh - clamp(60px, 10vw, 84px)); min-height:420px;"></iframe>
 ```
+
+The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the
+widget, with no line breaks (`<br>`) before it.
 
 Add `#bulletin`, `#prayer`, `#give` or `#connect` to the end of the address to open the app on that screen.
 

@@ -39,6 +39,7 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 
 /* top of each screen */
 .brand{padding:1.1rem 1.25rem .9rem}
+.embedded .brand{display:none}
 .brand img{display:block;width:min(17rem,82%);height:auto}
 .hero{background:var(--char);color:#fff;padding:1.6rem 1.25rem 1.7rem}
 .hero p{margin:0}
@@ -56,8 +57,9 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .btn:hover{filter:brightness(1.07)}
 
 /* home shortcuts */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.tiles a{display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;min-height:6.4rem;padding:1rem 1.25rem;background:#fff;color:var(--ink);font-weight:700;line-height:1.25;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:1px;overflow:hidden;border-block:1px solid var(--line)}
+@media (min-width:30rem){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tiles a{box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;min-height:6.4rem;padding:1rem 1.25rem;background:#fff;color:var(--ink);font-weight:700;line-height:1.25;text-decoration:none}
 .tiles a:hover{background:var(--blush)}
 .tiles svg{color:var(--rose-deep)}
 
@@ -99,6 +101,8 @@ details[open]>summary{background:var(--blush)}
 .body h3:first-child{margin-top:0}
 .body ul{margin:0 0 1em;padding-left:1.2rem}
 .body li{margin-bottom:.7rem}
+.body .more{margin-top:1.5rem}
+.body sup{margin-right:.15em;font-size:.7em;font-weight:700;line-height:0;color:var(--rose-deep)}
 .verse{padding-left:1.6rem;position:relative}
 .verse b.v{position:absolute;left:0;color:var(--rose-deep)}
 
@@ -206,6 +210,9 @@ details[open]>summary{background:var(--blush)}
 <script>
 (() => {
   const $ = s => document.querySelector(s);
+  // Inside the church website the page already shows the logo above the app.
+  if (window.self !== window.top) document.documentElement.classList.add('embedded');
+
   const SITE = 'https://graceumcrockford.org';
   const BIBLE = 'NRSVUE';                       // used when the bulletin does not name a version
 
@@ -271,7 +278,7 @@ details[open]>summary{background:var(--blush)}
     const m = detail.match(/^((?:[1-3]\s)?[A-Z][A-Za-z ]+\s\d[\d:,;\s–-]*[a-c]?)\s*(?:\(([^)]+)\))?$/);
     if (!m) return null;
     const ref = m[1].trim();
-    return {ref: ref.replace(/-/g, '–'), version: m[2] || '',
+    return {ref: ref.replace(/-/g, '–'),
       url: `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/–/g, '-'))}&version=${encodeURIComponent((m[2] || BIBLE).toUpperCase())}`};
   }
 
@@ -283,14 +290,16 @@ details[open]>summary{background:var(--blush)}
       ? `<span class="name"><small>${esc(it.name)}</small>${esc(title)}</span>`
       : `<span class="name">${esc(it.name)}</span>`;
     const num = h ? `<span class="num" title="${esc(h.book)}">${h.n}</span>` : '';
-    const body = bodyHTML(it.lines);
-    const link = h ? {url: h.url, text: 'Find this hymn on Hymnary.org', hint: h.book}
-      : s ? {url: s.url, text: `Read ${s.ref}`, hint: s.version} : null;
-    if (body) {
-      const more = link ? `<p><a class="btn" ${attrs(link.url)}>${esc(link.text)}${icon('link')}</a></p>` : '';
-      return `<details class="item"><summary class="row">${label}${num}${icon('chev', 'chev')}</summary><div class="body">${s ? more + body : body + more}</div></details>`;
+    let body = bodyHTML(it.lines);
+    if (s) body = body.replace(/>[^<]+/g, t => t.replace(/(^>|[\s(“‘])(\d{1,3})\s?(?=[^\d\s.,:;–-])/g, '$1<sup>$2</sup>'));
+    if (h && !body) body = `<p>Follow along at number ${h.n} in ${/^the/i.test(h.book) ? '' : 'the '}${esc(h.book)}.</p>`;
+    const link = h ? {url: h.url, text: 'Find this hymn on Hymnary.org'}
+      : s ? {url: s.url, text: 'Open in Bible Gateway'} : null;
+    // The words always come first; the outside link sits below them.
+    if (body || link) {
+      const more = link ? `<p class="more"><a class="btn" ${attrs(link.url)}>${esc(link.text)}${icon('link')}</a></p>` : '';
+      return `<details class="item"><summary class="row">${label}${num}${icon('chev', 'chev')}</summary><div class="body">${body}${more}</div></details>`;
     }
-    if (link) return `<div class="item"><a class="row" ${attrs(link.url)} aria-label="${esc(`${it.name}: ${title}. ${link.text}`)}">${label}${num}${icon('link')}</a></div>`;
     return `<div class="item"><div class="row">${label}</div></div>`;
   }
 
