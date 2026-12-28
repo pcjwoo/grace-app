@@ -46,7 +46,10 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .hero .when{color:var(--rose);font-weight:700}
 .hero h1{font-size:2.35rem;margin:.35rem 0 .5rem}
 .hero .weekly{margin-top:1.2rem;color:#e6e2e2}
-.hero .btn{margin-top:1.3rem;background:var(--rose);color:#2c2a2b}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+#live{display:contents}
+#live .btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px var(--rose)}
+.hero .btn{background:var(--rose);color:#2c2a2b}
 .head{padding:1.6rem 1.25rem 1.1rem}
 .head h1{font-size:2rem}
 .head p{margin:.45rem 0 0;color:var(--soft)}
@@ -332,7 +335,7 @@ details[open]>summary{background:var(--blush)}
     const ref = b.meta.scripture || '';
     $('#hero').innerHTML = `<p class="when">${esc([whenLabel(date), b.meta.date].filter(Boolean).join(' · '))}</p>
       <h1>${esc(b.meta.message || b.title)}</h1><p>${esc(ref.replace(/-/g, '–'))}</p>
-      <a class="btn" href="#bulletin">Open the bulletin</a>
+      <div class="actions"><a class="btn" href="#bulletin">Open the bulletin</a><span id="live">${live}</span></div>
       <p class="weekly">Sunday worship is at 10:00 AM, in person and online.</p>`;
     $('#bhead').innerHTML = `<h1>${esc(b.title || 'Sunday worship')}</h1><p>${esc(b.meta.date || '')}</p>
       <p>Tap a line to open its words. Lines in <strong>bold</strong> are spoken together.</p>`;
@@ -343,7 +346,10 @@ details[open]>summary{background:var(--blush)}
     $('#news').hidden = !list.length;
     $('#news ul').innerHTML = list.map(l => `<li>${inline(l)}</li>`).join('');
   }
+  let live = '';                                // "Watch live" button, from links.md
   function drawLinks(l) {
+    live = (l.live || []).map(v => `<a class="btn" ${attrs(v.url)}>${icon('video')}${esc(v.text)}</a>`).join('');
+    if ($('#live')) $('#live').innerHTML = live;
     $('#tiles').innerHTML = (l.home || []).map(t => `<a ${attrs(t.url)}>${icon(t.icon)}${esc(t.text)}</a>`).join('');
     $('#prayer').innerHTML = (l.prayer || []).map(p => `<a class="btn" ${attrs(p.url)}>${esc(p.text)}${icon('link')}</a>`).join(' ');
     $('#give').innerHTML = (l.give || []).map(linkRow).join('');
@@ -360,7 +366,7 @@ details[open]>summary{background:var(--blush)}
   read('bulletin.md').then(parseBulletin).then(drawBulletin).catch(e => {
     console.error(e);
     const msg = 'The bulletin did not load. Check your connection, then reload this page.';
-    $('#hero').innerHTML = `<h1>Welcome to Grace</h1><p>${msg}</p>`;
+    $('#hero').innerHTML = `<h1>Welcome to Grace</h1><p>${msg}</p><div class="actions"><span id="live">${live}</span></div>`;
     $('#bhead').innerHTML = `<h1>Bulletin</h1><p>${msg}</p>`;
     $('.tools').hidden = true;
   });

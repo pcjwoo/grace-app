@@ -6,7 +6,7 @@ There is nothing to install or build: GitHub Pages serves these files as they ar
 | File | What it holds | How often it changes |
 | --- | --- | --- |
 | `bulletin.md` | This Sunday's order of worship and announcements | Every week |
-| `links.md` | The buttons on Home, Prayer, Give and Connect | When a link changes |
+| `links.md` | The Watch live button and the buttons on Home, Prayer, Give and Connect | When a link changes |
 | `index.html` | The app itself | Rarely |
 
 ## Update the bulletin each week

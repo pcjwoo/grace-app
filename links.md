@@ -3,6 +3,9 @@
 Each line below is one button in the app. To change a button, edit the words in [ ] or the address in ( ).
 On the Home list, the word before the colon picks the icon: bulletin, prayer, give, connect, video, calendar, people or link.
 
+## Live
+- [Watch live](https://www.youtube.com/@graceumcrockford/live)
+
 ## Home
 - bulletin: [Sunday bulletin](#bulletin)
 - prayer: [Prayer request](#prayer)
