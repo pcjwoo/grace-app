@@ -9,11 +9,11 @@ Scripture: Matthew 2:1-12
 
 ### Welcome
 
-### Our Mission Statement
+#### Mission Statement
 
 As Grace United Methodist Church family, we form disciples of Jesus Christ, who are empowered by the Holy Spirit, and we Love Boldly, Serve Joyfully, and Lead Courageously in our local communities and worldwide connections.
 
-### Grace-Style Welcome
+#### Grace-Style Welcome
 
 “No matter where you are on your life journey, we welcome you! We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say ‘we welcome everyone,’ that means EVERYONE! because Grace is for EVERYONE!”
 

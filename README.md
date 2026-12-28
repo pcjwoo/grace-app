@@ -41,6 +41,8 @@ The leader reads this line.
 - `##` starts a part of the service. `###` starts one line of the order.
 - Text under a `###` line opens when someone taps it. Leave it empty if there is nothing to read.
 - `####` adds a small heading inside that text, such as the parts of Holy Communion.
+- Every week, keep the Mission Statement and the Grace-Style Welcome inside `### Welcome`, each under its own `####`
+  heading. They are not separate lines of the order.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
 - Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
 

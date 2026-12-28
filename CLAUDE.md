@@ -1,0 +1,17 @@
+# Notes for updating this app
+
+The format of `bulletin.md` and `links.md` is in `README.md`. These are the pastor's standing choices for the weekly bulletin.
+
+## Every week
+
+- The order of worship comes from that Sunday's Run Sheet, in the Run Sheet folder on the pastor's Google Drive.
+- `### Welcome` is one line of the order. The Mission Statement and the Grace-Style Welcome go inside it, each under a
+  `####` heading, even when the Run Sheet lists them as separate titles. Carry their words over from the week before
+  unless the Run Sheet changes them.
+- Hymns, scripture and other texts open their words first. The outside link sits below the words.
+- Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
+
+## Keep in mind
+
+- This repository is public, and deleted text stays in its history. Leave out names and health details from prayers.
+- Hymns under copyright need a line below the words with the writer, the copyright holder and the CCLI song number.
