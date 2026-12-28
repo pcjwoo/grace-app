@@ -217,6 +217,14 @@ details[open]>summary{background:var(--blush)}
   // Inside the church website the page already shows the logo above the app.
   if (window.self !== window.top) document.documentElement.classList.add('embedded');
 
+  // Browsers keep a copy of this page for about ten minutes. If the copy is older than the live page, load the live one.
+  fetch(location.pathname, {cache: 'no-cache'}).then(r => {
+    const live = r.ok && r.headers.get('last-modified');
+    if (!live || !(Date.parse(live) - Date.parse(document.lastModified) > 1000) || sessionStorage.getItem('grace-live') === live) return;
+    sessionStorage.setItem('grace-live', live);  // once for each version, so it can never loop
+    location.reload();
+  }).catch(() => {});
+
   const SITE = 'https://graceumcrockford.org';
   // The church website's "Register Attendance" form is its popup number 17. See "church website popups" below.
   const ATTENDANCE = {url: SITE + '/online-worship', text: 'Register attendance', popup: 17};
