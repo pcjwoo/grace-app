@@ -47,6 +47,7 @@ The leader reads this line.
   They open when someone taps the title. With no names, only the title shows.
 - Write the week's words for the Passing of the Peace after the dash, in quotation marks:
   `### Passing of the Peace - “Are you following the star?”`. They show in small type under the title, with nothing to tap.
+- Write the leader's name for Children's Time the same way, without quotation marks: `### Children’s Time - Name`.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
 - Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
 

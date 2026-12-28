@@ -12,6 +12,7 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
   `- ` list, so they open when the title is tapped. Replace the names each week, and leave it empty when there are none.
 - The words in quotation marks after `Passing of the Peace -` in the Run Sheet go on that same line in `bulletin.md`, with
   the quotation marks. The app shows them in small type under the title, in the same row and not as a toggle.
+- The name after `Children’s Time -` in the Run Sheet goes on that line and shows the same way, without quotation marks.
 - Hymns, scripture and other texts open their words first. The outside link sits below the words.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 
