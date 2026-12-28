@@ -203,7 +203,7 @@ in the strength of your Spirit,
 to give ourselves for others,
 in the name of Jesus Christ our Lord, Amen.**
 
-### Invitation to the Offering
+### Invitation to the Offering - “What forms your life today?”
 
 ### Offertory - UMH 254 - We Three Kings
 

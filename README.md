@@ -45,7 +45,7 @@ The leader reads this line.
   heading. They are not separate lines of the order.
 - List birthdays under `### Birthday celebration & Welcome Card (84576)`, one name to a line, each starting with `- `.
   They open when someone taps the title. With no names, only the title shows.
-- Write the week's words for the Passing of the Peace after the dash, in quotation marks:
+- Write the week's words for the Passing of the Peace and the Invitation to the Offering after the dash, in quotation marks:
   `### Passing of the Peace - “Are you following the star?”`. They show in small type under the title, with nothing to tap.
 - `**bold**` is spoken together. `*italic*` is for refrains and instructions.
 - Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
