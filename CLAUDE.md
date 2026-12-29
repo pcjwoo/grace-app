@@ -20,7 +20,8 @@ The format of `bulletin.md`, `links.md` and `info.md` is in `README.md`. These a
   under it. Leave the pastoral prayer out.
 - Hymns open their words first, with the outside link below them. Scripture shows the reading with no Bible Gateway
   button, so always paste the reading in, ending with "This is the Word of God..." and "Thanks be to God!" as two paragraphs.
-- Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
+- Commit to `main`. GitHub Pages publishes it, and the church website's `/app` and `/bulletin` pages show it in an iframe.
+  Keep both pages working: older QR codes point to `/bulletin`.
 
 ## Links
 

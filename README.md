@@ -75,20 +75,29 @@ them online.
 
 Turn on GitHub Pages first: **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
 
-Then add a code widget to the `/app` page and paste this:
+The app is on two pages of the website, `/app` and `/bulletin` (older QR codes point there). Both use the same code. To change
+it, delete everything in the page's code widget and paste this:
 
 ```html
 <style>
-  .page-footer { display: none !important; }  /* on this page only: hide the website's footer below the app */
+  /* On this page only: hide the website's footer, and leave no space around the app. */
+  .page-footer { display: none !important; }
+  .content-wrapper .grid-row { padding-top: 0 !important; padding-bottom: 0 !important; }
 </style>
 <script>
 (function () {
+  // Hide blank text boxes left on the page, so the app sits right under the menu.
+  document.querySelectorAll('.content-wrapper .textWidget').forEach(function (box) {
+    if (!box.textContent.trim() && !box.querySelector('img, video, iframe')) box.style.display = 'none';
+  });
+  // Open the website's own form when someone taps Register attendance.
   function show(id) {
     if (window.WebPlatform && WebPlatform.Popups) WebPlatform.Popups.show(id);
     else setTimeout(show, 300, id);
   }
   addEventListener('message', function (e) {
     if (e.origin !== 'https://pcjwoo.github.io' || !window.WebPlatform || !WebPlatform.Popups) return;
+    e.stopImmediatePropagation();
     if (e.data === 'grace-app:hello') e.source.postMessage('grace-app:ready', e.origin);
     else if (e.data && e.data.graceAppPopup > 0) show(Number(e.data.graceAppPopup));
   });
@@ -100,9 +109,9 @@ Then add a code widget to the `/app` page and paste this:
   style="display:block; border:0; width:min(100vw, 640px); max-width:none; margin:0 calc(50% - min(50vw, 320px)); height:calc(100vh - 60px); height:calc(100svh - clamp(60px, 10vw, 84px)); min-height:420px;"></iframe>
 ```
 
-The style line hides the website's footer on this page only, so the app fills the screen. The script lets the **Register attendance** button open the website's own form on top of the app. When someone opens
-the app at its GitHub address, the button goes to `/app#popup-17`, and the same script opens the form there. Keep only one copy
-of the script on the page, or the form opens twice.
+The style lines hide the website's footer on that page only, so the app fills the screen. The script hides blank text boxes
+above the app and lets the **Register attendance** button open the website's own form on top of the app. When someone opens
+the app at its GitHub address, the button goes to `/app#popup-17`, and the same script opens the form there.
 
 The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the
 widget, with no line breaks (`<br>`) before it.
