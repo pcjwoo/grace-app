@@ -97,12 +97,15 @@ it, delete everything in the page's code widget and paste this:
   }
   addEventListener('message', function (e) {
     if (e.origin !== 'https://pcjwoo.github.io' || !window.WebPlatform || !WebPlatform.Popups) return;
-    e.stopImmediatePropagation();
+    e.stopImmediatePropagation();  // an older copy of this script, if one is left on the page, stays quiet
     if (e.data === 'grace-app:hello') e.source.postMessage('grace-app:ready', e.origin);
     else if (e.data && e.data.graceAppPopup > 0) show(Number(e.data.graceAppPopup));
   });
   var popup = location.hash.match(/^#popup-(\d+)$/);
-  if (popup) addEventListener('load', function () { show(Number(popup[1])); });
+  if (popup) {
+    history.replaceState(null, '', location.pathname);
+    addEventListener('load', function () { show(Number(popup[1])); });
+  }
 })();
 </script>
 <iframe src="https://pcjwoo.github.io/grace-app/" title="Grace UMC app"
@@ -112,6 +115,9 @@ it, delete everything in the page's code widget and paste this:
 The style lines hide the website's footer on that page only, so the app fills the screen. The script hides blank text boxes
 above the app and lets the **Register attendance** button open the website's own form on top of the app. When someone opens
 the app at its GitHub address, the button goes to `/app#popup-17`, and the same script opens the form there.
+
+The website's editor seems to keep an older copy of the style and script after new code is pasted. If the widget has separate
+CSS or JavaScript boxes, empty them. A copy left there does no harm: the new script keeps it quiet.
 
 The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the
 widget, with no line breaks (`<br>`) before it.
