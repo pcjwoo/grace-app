@@ -35,6 +35,7 @@ The format of `bulletin.md`, `links.md` and `info.md` is in `README.md`. These a
 - Each screen should fit a phone without scrolling until someone opens a line: about 604 pixels tall and 390 wide inside the
   church website. The prayer form and an opened line are the exceptions.
 - Home has no buttons that repeat the tabs at the bottom.
+- The welcome under "Grace is for EVERYONE!" on Home always shows in full, with nothing to tap.
 
 ## Keep in mind
 

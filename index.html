@@ -46,11 +46,11 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .brand img{display:block;width:min(17rem,82%);height:auto}
 .hero{background:var(--char);color:#fff}
 .paint{display:block;width:100%;height:2.1rem;stroke:none}
-#hero{padding:.8rem 1.25rem 1.3rem}
+#hero{padding:.45rem 1.25rem 1rem}
 .hero p{margin:0}
 .hero .when{color:var(--rose);font-weight:700}
-.hero h1{font-size:2.35rem;margin:.25rem 0 .4rem}
-.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.hero h1{font-size:2.35rem;margin:.1rem 0 .25rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
 #live{display:contents}
 #live .btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px var(--rose)}
 .hero .btn{padding-inline:.8rem;background:var(--rose);color:#2c2a2b}
@@ -65,7 +65,7 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 
 /* Sunday times */
 .times{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-bottom:1px solid var(--line)}
-.times div{padding:.75rem .5rem .8rem;text-align:center}
+.times div{padding:.5rem .5rem .55rem;text-align:center}
 .times div+div{border-left:1px solid var(--line)}
 .times dt{font-weight:700;font-size:1.3rem;line-height:1.2}
 .times dd{margin:.1rem 0 0;font-size:.88rem;line-height:1.3;color:var(--soft)}
@@ -79,13 +79,9 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .count{min-width:1.6rem;padding:.15rem .45rem;border-radius:1rem;background:var(--rose-deep);color:#fff;font-weight:700;font-size:.88rem;line-height:1.3;text-align:center}
 
 /* Grace is for EVERYONE */
-.everyone{padding:1.1rem 1.25rem 0}
+.everyone{padding:.8rem 1.25rem 0}
 .everyone h2{margin-bottom:.35rem;font:700 1.45rem/1.2 var(--text)}
 .everyone p{margin:0 0 .5rem}
-.everyone summary{list-style:none;cursor:pointer}
-.everyone summary::-webkit-details-marker{display:none}
-.everyone summary u{color:var(--rose-deep);font-weight:700}
-.everyone[open] summary u{display:none}
 .rainbow{color:var(--r1)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .rainbow{background:linear-gradient(90deg,var(--r1),var(--r2) 20%,var(--r3) 40%,var(--r4) 60%,var(--r5) 80%,var(--r6));-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -202,11 +198,10 @@ details[open]>summary{background:var(--blush)}
       </div>
       <dl class="times" id="times" aria-label="Sunday morning"></dl>
       <details id="news" hidden><summary class="row"><span class="name">Announcements</span><span class="count"></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul class="news"></ul></details>
-      <details class="everyone">
-        <summary><h2>Grace is for <span class="rainbow">EVERYONE!</span></h2>
-        <p>No matter where you are on your life journey, we welcome you! <u>Read more</u></p></summary>
-        <p>We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say “we welcome everyone,” that means <strong class="rainbow">EVERYONE!</strong></p>
-      </details>
+      <div class="everyone">
+        <h2>Grace is for <span class="rainbow">EVERYONE!</span></h2>
+        <p>No matter where you are on your life journey, we welcome you! We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say “we welcome everyone,” that means <strong class="rainbow">EVERYONE!</strong></p>
+      </div>
     </section>
 
     <section data-view="bulletin" hidden>
