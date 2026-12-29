@@ -2,6 +2,7 @@
 
 Each line below is one button in the app. To change a button, edit the words in [ ] or the address in ( ).
 A Google Form address (ending in /viewform) under Prayer is shown as the form itself instead of a button.
+A Tithe.ly address under Give is shown as the giving page itself, with its button below.
 On the Home list, the word before the colon picks the icon: bulletin, prayer, give, connect, video, calendar, people or link.
 
 ## Live
@@ -19,7 +20,7 @@ On the Home list, the word before the colon picks the icon: bulletin, prayer, gi
 - [Send a prayer request](https://docs.google.com/forms/d/e/1FAIpQLScBdXzVskOHFGMLGZydgHwZsO7_GLDWScCGhx8P-zbnmxJeBA/viewform)
 
 ## Give
-- [Give online](https://tithe.ly/give?c=2109685) - Opens Tithe.ly
+- [Give on Tithe.ly](https://tithe.ly/give?c=2109685) - Opens in a new tab
 - [Why we give](https://graceumcrockford.org/giving) - Ways to support the work of Grace UMC
 
 ## Connect

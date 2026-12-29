@@ -118,6 +118,8 @@ details[open]>summary{background:var(--blush)}
 .church{display:block;width:min(20rem,86%);height:auto;margin:0 auto;padding:1.8rem 0 1.5rem}
 .form{display:block;width:calc(100% + 2.5rem);height:1080px;margin:0 -1.25rem;border:0}
 @media (min-width:30rem){.form{height:980px}}
+/* Tithe.ly scrolls inside itself, so it fills the screen above the tabs and leaves the next row in sight. */
+.giving{display:block;width:100%;height:calc(100vh - 8.5rem);height:calc(100svh - 8.5rem);min-height:440px;border:0;border-bottom:1px solid var(--line)}
 .prayer{font-weight:700}
 
 /* tab bar */
@@ -183,12 +185,10 @@ details[open]>summary{background:var(--blush)}
     </section>
 
     <section data-view="give" hidden>
-      <div class="head">
-        <h1>Give</h1>
-        <p>Thank you for your generous giving and continued support.</p>
-      </div>
+      <div class="head"><h1>Give</h1></div>
+      <div id="giving"></div>
       <ul class="list" id="give"></ul>
-      <div class="block"><p>You can also give in person during worship.</p></div>
+      <div class="block"><p>Thank you for your generous giving and continued support. You can also give in person during worship.</p></div>
     </section>
 
     <section data-view="connect" hidden>
@@ -383,6 +383,10 @@ details[open]>summary{background:var(--blush)}
       f.addEventListener('load', () => { if (loads++) scrollTo(0, f.getBoundingClientRect().top + scrollY - 16); });
     });
     $('#give').innerHTML = (l.give || []).map(linkRow).join('');
+    // A Tithe.ly address is also shown right here. It needs the slash before "?": without it Tithe.ly answers with an http address, which browsers block.
+    const church = (l.give || []).map(g => g.url.match(/^https:\/\/tithe\.ly\/give\/?\?c=(\d+)/)).find(Boolean);
+    $('#giving').innerHTML = church ? `<iframe class="giving" title="Give online with Tithe.ly" loading="lazy" allow="payment" src="https://tithe.ly/give/?c=${church[1]}"></iframe>` : '';
+    $('[data-view="give"] .head').hidden = !!church;
     $('#connect').innerHTML = (l.connect || []).map(linkRow).join('');
   }
 

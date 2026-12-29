@@ -21,6 +21,11 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
   button, so always paste the reading in, ending with "This is the Word of God..." and "Thanks be to God!" as two paragraphs.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 
+## Links
+
+- One tap should reach the thing itself. The prayer form and Tithe.ly are shown inside the app, and Join on Zoom opens the
+  meeting. Do not link to a church website page that only holds another button.
+
 ## Keep in mind
 
 - This repository is public, and deleted text stays in its history. Leave out names and health details from prayers.
