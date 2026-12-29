@@ -100,8 +100,9 @@ Then add a code widget to the `/app` page and paste this:
   style="display:block; border:0; width:min(100vw, 640px); max-width:none; margin:0 calc(50% - min(50vw, 320px)); height:calc(100vh - 60px); height:calc(100svh - clamp(60px, 10vw, 84px)); min-height:420px;"></iframe>
 ```
 
-The style line hides the website's footer on this page only, so the app fills the screen. The script lets the **Register attendance** button open the website's own form on top of the app. Without it, the button
-opens the Online Worship page instead.
+The style line hides the website's footer on this page only, so the app fills the screen. The script lets the **Register attendance** button open the website's own form on top of the app. When someone opens
+the app at its GitHub address, the button goes to `/app#popup-17`, and the same script opens the form there. Keep only one copy
+of the script on the page, or the form opens twice.
 
 The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the
 widget, with no line breaks (`<br>`) before it.

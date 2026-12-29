@@ -31,7 +31,7 @@ html[data-size="2"]{font-size:140%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.55 var(--text)}
 #app{max-width:40rem;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;
-  padding-bottom:calc(var(--tabs) + env(safe-area-inset-bottom) + 1.5rem)}
+  padding-bottom:calc(var(--tabs) + 4px + env(safe-area-inset-bottom))}
 h1,h2{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 p{margin:0 0 1em}
 a{color:var(--rose-deep)}
@@ -81,7 +81,7 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 /* Grace is for EVERYONE */
 .everyone{padding:.8rem 1.25rem 0}
 .everyone h2{margin-bottom:.35rem;font:700 1.45rem/1.2 var(--text)}
-.everyone p{margin:0 0 .5rem}
+.everyone p{margin:0 0 .25rem}
 .rainbow{color:var(--r1)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .rainbow{background:linear-gradient(90deg,var(--r1),var(--r2) 20%,var(--r3) 40%,var(--r4) 60%,var(--r5) 80%,var(--r6));-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -273,7 +273,7 @@ details[open]>summary{background:var(--blush)}
 
   const SITE = 'https://graceumcrockford.org';
   // The church website's "Register Attendance" form is its popup number 17. See "church website popups" below.
-  const ATTENDANCE = {url: SITE + '/online-worship', text: 'Register attendance', popup: 17};
+  const ATTENDANCE = {url: SITE + '/app#popup-17', text: 'Register attendance', popup: 17};
   const BIBLE = 'NRSVUE';                       // used when the bulletin does not name a version
 
   /* ---------- small helpers ---------- */

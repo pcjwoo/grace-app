@@ -11,7 +11,8 @@ The format of `bulletin.md`, `links.md` and `info.md` is in `README.md`. These a
 - The next line is titled `### Birthday celebration & Welcome Card (84576)`, exactly so. Birthday names go under it as a
   `- ` list, so they open when the title is tapped. Replace the names each week, and leave it empty when there are none.
   The app adds the Register attendance button below the names by itself, as long as the title says "Welcome Card". It opens
-  the church website's popup number 17 through the script in the embed code.
+  the church website's popup number 17 through the script in the embed code, or `/app#popup-17` when the app is open at its
+  GitHub address.
 - The words in quotation marks after `Passing of the Peace -` and `Invitation to the Offering -` in the Run Sheet go on
   that same line in `bulletin.md`, with the quotation marks. The app shows them in small type under the title, in the same row and not as a toggle.
 - The name after `Children’s Time -` in the Run Sheet goes on that line and shows the same way, without quotation marks.
