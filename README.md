@@ -60,8 +60,8 @@ The words you type open first. The app puts the outside link below them.
   United Methodist Hymnal on Hymnary.org, and 2001 to 2284 open The Faith We Sing. Numbers from 3001 to 3191
   (Worship & Song) open a Hymnary.org search for the title. Hymnary.org does not show the words of hymns still under
   copyright. If you leave the words out, the app shows the hymn's number and hymnal instead.
-- **Scripture.** A reference after `Scripture Reading -` links to Bible Gateway. Paste the reading under it, verse
-  numbers included. Add the version in parentheses, such as
+- **Scripture.** Paste the reading under `Scripture Reading -` and its reference, verse numbers included. The app adds a
+  Bible Gateway button only when there is no reading under it. Add the version in parentheses, such as
   `(CEB)` or `(NRSVue)`.
 - **Anything else.** Write `[words to tap](https://address)`.
 

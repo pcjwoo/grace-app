@@ -17,7 +17,8 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
 - The name after `Children’s Time -` in the Run Sheet goes on that line and shows the same way, without quotation marks.
 - The Run Sheet's `Pastoral Prayer & The Lord’s Prayer` is titled just `### The Lord’s Prayer`, with the Lord's Prayer
   under it. Leave the pastoral prayer out.
-- Hymns, scripture and other texts open their words first. The outside link sits below the words.
+- Hymns open their words first, with the outside link below them. Scripture shows the reading with no Bible Gateway
+  button, so always paste the reading in, ending with "This is the Word of God..." and "Thanks be to God!" as two paragraphs.
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` page shows it in an iframe.
 
 ## Keep in mind
