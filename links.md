@@ -25,7 +25,7 @@ On the Home list, the word before the colon picks the icon: bulletin, prayer, gi
 ## Connect
 - [I’m new here](https://graceumcrockford.org/new-here)
 - [Recent services](https://graceumcrockford.org/blog) - Watch a service again
-- [Join on Zoom](https://graceumcrockford.org/zoom) - Classes and meetings
+- [Join on Zoom](https://us05web.zoom.us/j/3560800459?pwd=RnBOeGp6WU5saGpCOFEyY0d5Z2phQT09) - Classes and meetings
 - [Facebook](https://www.facebook.com/GraceUMCRockford)
 - [YouTube](https://www.youtube.com/channel/UCoWftxwId0y-whoU6whR86w)
 - [Church website](https://graceumcrockford.org)
