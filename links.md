@@ -1,6 +1,7 @@
 # App links
 
 Each line below is one button in the app. To change a button, edit the words in [ ] or the address in ( ).
+A Google Form address (ending in /viewform) under Prayer is shown as the form itself instead of a button.
 On the Home list, the word before the colon picks the icon: bulletin, prayer, give, connect, video, calendar, people or link.
 
 ## Live

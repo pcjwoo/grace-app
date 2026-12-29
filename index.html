@@ -116,6 +116,8 @@ details[open]>summary{background:var(--blush)}
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .list li{border-top:1px solid var(--line)}
 .church{display:block;width:min(20rem,86%);height:auto;margin:0 auto;padding:1.8rem 0 1.5rem}
+.form{display:block;width:calc(100% + 2.5rem);height:1080px;margin:0 -1.25rem;border:0}
+@media (min-width:30rem){.form{height:980px}}
 .prayer{font-weight:700}
 
 /* tab bar */
@@ -371,7 +373,15 @@ details[open]>summary{background:var(--blush)}
     live = (l.live || []).map(v => `<a class="btn" ${attrs(v.url)}>${icon('video')}${esc(v.text)}</a>`).join('');
     if ($('#live')) $('#live').innerHTML = live;
     $('#tiles').innerHTML = (l.home || []).map(t => `<a ${attrs(t.url)}>${icon(t.icon)}${esc(t.text)}</a>`).join('');
-    $('#prayer').innerHTML = (l.prayer || []).map(p => `<a class="btn" ${attrs(p.url)}>${esc(p.text)}${icon('link')}</a>`).join(' ');
+    // A Google Form is shown right here; any other address stays a button.
+    $('#prayer').innerHTML = (l.prayer || []).map(p => /^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(p.url)
+      ? `<iframe class="form" title="${esc(p.text)}" loading="lazy" src="${esc(p.url.replace(/\?.*$/, ''))}?embedded=true"></iframe><p><a ${attrs(p.url)}>Open the form in a new tab</a></p>`
+      : `<a class="btn" ${attrs(p.url)}>${esc(p.text)}${icon('link')}</a>`).join(' ');
+    // After Submit, Google shows its thank-you note at the top of the form, so go back up to it.
+    document.querySelectorAll('.form').forEach(f => {
+      let loads = 0;
+      f.addEventListener('load', () => { if (loads++) scrollTo(0, f.getBoundingClientRect().top + scrollY - 16); });
+    });
     $('#give').innerHTML = (l.give || []).map(linkRow).join('');
     $('#connect').innerHTML = (l.connect || []).map(linkRow).join('');
   }
