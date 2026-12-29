@@ -6,7 +6,8 @@ There is nothing to install or build: GitHub Pages serves these files as they ar
 | File | What it holds | How often it changes |
 | --- | --- | --- |
 | `bulletin.md` | This Sunday's order of worship and announcements | Every week |
-| `links.md` | The Watch live button and the buttons on Home, Prayer, Give and Connect | When a link changes |
+| `links.md` | The Watch live button and the links on Prayer, Give and Connect | When a link changes |
+| `info.md` | Sunday times, ways to give, I’m new here, our mission | When the church's own words or times change |
 | `index.html` | The app itself | Rarely |
 
 ## Update the bulletin each week
@@ -38,7 +39,8 @@ The leader reads this line.
 ### Scripture Reading - John 1:1-18 (NRSVue)
 ```
 
-- `##` starts a part of the service. `###` starts one line of the order.
+- `##` starts a part of the service. Each part gets its own tab at the top of the Bulletin screen, so keep the names short.
+- `###` starts one line of the order.
 - Text under a `###` line opens when someone taps it. Leave it empty if there is nothing to read.
 - `####` adds a small heading inside that text, such as the parts of Holy Communion.
 - Every week, keep the Mission Statement and the Grace-Style Welcome inside `### Welcome`, each under its own `####`
@@ -49,8 +51,9 @@ The leader reads this line.
 - Write the week's words for the Passing of the Peace and the Invitation to the Offering after the dash, in quotation marks:
   `### Passing of the Peace - “Are you following the star?”`. They show in small type under the title, with nothing to tap.
 - Write the leader's name for Children's Time the same way, without quotation marks: `### Children’s Time - Name`.
-- `**bold**` is spoken together. `*italic*` is for refrains and instructions.
-- Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen.
+- `**bold**` is spoken together. A paragraph that is all bold also gets a colored bar beside it. `*italic*` is for refrains and instructions.
+- Start each announcement with `- ` under `### Announcements`. The same list appears on the Home screen,
+  with a number showing how many there are.
 
 ### Links the app adds for you
 
@@ -75,18 +78,29 @@ Turn on GitHub Pages first: **Settings > Pages > Deploy from a branch > main > /
 Then add a code widget to the `/app` page and paste this:
 
 ```html
+<style>
+  .page-footer { display: none !important; }  /* on this page only: hide the website's footer below the app */
+</style>
 <script>
-addEventListener('message', function (e) {
-  if (e.origin !== 'https://pcjwoo.github.io' || !window.WebPlatform || !WebPlatform.Popups) return;
-  if (e.data === 'grace-app:hello') e.source.postMessage('grace-app:ready', e.origin);
-  else if (e.data && e.data.graceAppPopup > 0) WebPlatform.Popups.show(Number(e.data.graceAppPopup));
-});
+(function () {
+  function show(id) {
+    if (window.WebPlatform && WebPlatform.Popups) WebPlatform.Popups.show(id);
+    else setTimeout(show, 300, id);
+  }
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://pcjwoo.github.io' || !window.WebPlatform || !WebPlatform.Popups) return;
+    if (e.data === 'grace-app:hello') e.source.postMessage('grace-app:ready', e.origin);
+    else if (e.data && e.data.graceAppPopup > 0) show(Number(e.data.graceAppPopup));
+  });
+  var popup = location.hash.match(/^#popup-(\d+)$/);
+  if (popup) addEventListener('load', function () { show(Number(popup[1])); });
+})();
 </script>
 <iframe src="https://pcjwoo.github.io/grace-app/" title="Grace UMC app"
   style="display:block; border:0; width:min(100vw, 640px); max-width:none; margin:0 calc(50% - min(50vw, 320px)); height:calc(100vh - 60px); height:calc(100svh - clamp(60px, 10vw, 84px)); min-height:420px;"></iframe>
 ```
 
-The script lets the **Register attendance** button open the website's own form on top of the app. Without it, the button
+The style line hides the website's footer on this page only, so the app fills the screen. The script lets the **Register attendance** button open the website's own form on top of the app. Without it, the button
 opens the Online Worship page instead.
 
 The code fills the phone screen below the website menu and stays 640 pixels wide on a computer. Put it alone in the

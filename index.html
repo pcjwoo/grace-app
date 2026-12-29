@@ -17,8 +17,11 @@
 
 :root{
   color-scheme:light;
-  --ink:#353334; --soft:#676364; --char:#434142; --rose:#e3a5a1; --rose-deep:#93404a;
+  --ink:#2f2d2e; --soft:#575354; --char:#434142; --rose:#e3a5a1; --rose-deep:#93404a;
   --blush:#f8eceb; --mist:#f3f2f2; --line:#dfdbdb; --tabs:4.25rem;
+  /* the banner's rainbow, and deeper versions of the same six that are easy to read as words */
+  --rainbow:linear-gradient(90deg,#ef3778 0 16.6%,#f79b41 0 33.3%,#f8db3c 0 50%,#76c47a 0 66.6%,#69a4d9 0 83.3%,#5d50a2 0);
+  --r1:#c81e5b; --r2:#b34a00; --r3:#856400; --r4:#1f7a35; --r5:#1d65a8; --r6:#5d50a2;
   --display:"Abril Fatface",Georgia,serif;
   --text:"Figtree",Verdana,sans-serif;
 }
@@ -41,17 +44,18 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .brand{padding:1.1rem 1.25rem .9rem}
 .embedded .brand{display:none}
 .brand img{display:block;width:min(17rem,82%);height:auto}
-.hero{background:var(--char);color:#fff;padding:1.6rem 1.25rem 1.7rem}
+.hero{background:var(--char);color:#fff}
+.paint{display:block;width:100%;height:2.1rem;stroke:none}
+#hero{padding:.8rem 1.25rem 1.3rem}
 .hero p{margin:0}
 .hero .when{color:var(--rose);font-weight:700}
-.hero h1{font-size:2.35rem;margin:.35rem 0 .5rem}
-.hero .weekly{margin-top:1.2rem;color:#e6e2e2}
-.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.hero h1{font-size:2.35rem;margin:.25rem 0 .4rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
 #live{display:contents}
 #live .btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px var(--rose)}
-.hero .btn{background:var(--rose);color:#2c2a2b}
-.head{padding:1.6rem 1.25rem 1.1rem}
-.head h1{font-size:2rem}
+.hero .btn{padding-inline:.8rem;background:var(--rose);color:#2c2a2b}
+.head{padding:1.1rem 1.25rem .9rem}
+.head h1{font-size:1.75rem}
 .head p{margin:.45rem 0 0;color:var(--soft)}
 
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:.55rem 1.15rem;border:0;border-radius:.6rem;
@@ -59,48 +63,72 @@ svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-wi
 .btn svg{width:1.15rem;height:1.15rem}
 .btn:hover{filter:brightness(1.07)}
 
-/* home shortcuts */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:1px;overflow:hidden;border-block:1px solid var(--line)}
-@media (min-width:30rem){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tiles a{box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:.9rem;min-height:6.4rem;padding:1rem 1.25rem;background:#fff;color:var(--ink);font-weight:700;line-height:1.25;text-decoration:none}
-.tiles a:hover{background:var(--blush)}
-.tiles svg{color:var(--rose-deep)}
+/* Sunday times */
+.times{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-bottom:1px solid var(--line)}
+.times div{padding:.75rem .5rem .8rem;text-align:center}
+.times div+div{border-left:1px solid var(--line)}
+.times dt{font-weight:700;font-size:1.3rem;line-height:1.2}
+.times dd{margin:.1rem 0 0;font-size:.88rem;line-height:1.3;color:var(--soft)}
 
 .block{padding:1.9rem 1.25rem 0}
-.block h2{font-size:1.5rem;margin-bottom:.8rem}
-.news{list-style:none;margin:0;padding:0}
-.news li{padding:.8rem 0;border-top:1px solid var(--line)}
-.news li:first-child{border-top:0;padding-top:0}
+.block h2{font:700 1.3rem/1.25 var(--text);margin-bottom:.7rem}
+.news{list-style:none;margin:0;padding:0 1.25rem .5rem}
+.news li{padding:.7rem 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+#news{border-bottom:1px solid var(--line)}
+.count{min-width:1.6rem;padding:.15rem .45rem;border-radius:1rem;background:var(--rose-deep);color:#fff;font-weight:700;font-size:.88rem;line-height:1.3;text-align:center}
 
-.everyone{margin:2.2rem 1.25rem 0;padding-top:1.1rem;border-top:6px solid;
-  border-image:linear-gradient(90deg,#ec1c40 0 16.6%,#f37d20 0 33.3%,#f5d800 0 50%,#00ab4e 0 66.6%,#5d56a5 0 83.3%,#92278f 0) 1}
-.everyone h2{font-size:1.5rem;margin-bottom:.5rem}
+/* Grace is for EVERYONE */
+.everyone{padding:1.1rem 1.25rem 0}
+.everyone h2{margin-bottom:.35rem;font:700 1.45rem/1.2 var(--text)}
+.everyone p{margin:0 0 .5rem}
+.everyone summary{list-style:none;cursor:pointer}
+.everyone summary::-webkit-details-marker{display:none}
+.everyone summary u{color:var(--rose-deep);font-weight:700}
+.everyone[open] summary u{display:none}
+.rainbow{color:var(--r1)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .rainbow{background:linear-gradient(90deg,var(--r1),var(--r2) 20%,var(--r3) 40%,var(--r4) 60%,var(--r5) 80%,var(--r6));-webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+}
+@media (forced-colors:active){.rainbow{background:none;color:inherit}}
+.r1{color:var(--r1)}.r2{color:var(--r2)}.r3{color:var(--r3)}.r4{color:var(--r4)}.r5{color:var(--r5)}.r6{color:var(--r6)}
 
 /* order of worship */
-.tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 1.25rem;font-size:16px;white-space:nowrap;background:#fff;border-block:1px solid var(--line)}
-.tools span{color:var(--soft)}
-.tools button{min-width:46px;min-height:46px;padding:3px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1 var(--text);cursor:pointer}
-.tools button:hover{background:var(--blush)}
-.tools button:disabled{color:#a5a0a1;cursor:default;background:#fff}
-.tools .big{font-size:22px}
-.tools #all{margin-left:auto}
-.part h2{padding:2rem 1.25rem .6rem;font-size:1.7rem;color:var(--rose-deep)}
+.bhead{display:flex;align-items:center;gap:.5rem;padding:.4rem 1.25rem .3rem}
+.bhead>div{flex:1;min-width:0}
+.bhead h1{font-size:1.55rem}
+.bhead p{margin:.1rem 0 0;font-size:.94rem;color:var(--soft)}
+.bhead button,.foot button{flex:none;min-width:44px;min-height:44px;padding:3px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1 var(--text);cursor:pointer}
+.bhead button:hover,.foot button:hover{background:var(--blush)}
+.bhead button:disabled{color:#a5a0a1;cursor:default;background:#fff}
+.bhead .big{font-size:22px}
+.parts{position:sticky;top:0;z-index:2;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.parts button{flex:1 1 auto;min-width:0;min-height:46px;padding:0 2px;border:0;border-bottom:4px solid transparent;background:none;color:var(--soft);font:700 clamp(12.5px,3.7vw,17px)/1.15 var(--text);cursor:pointer}
+.parts button[aria-current]{color:var(--rose-deep);border-bottom-color:var(--rose-deep);background:var(--blush)}
+.part .item:first-child{border-top:0}
+.next{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;width:100%;min-height:2.85rem;padding:.3rem 1.25rem;border:0;border-top:1px solid var(--line);background:none;color:var(--rose-deep);font:700 1rem/1.25 var(--text);cursor:pointer}
+.next:hover{background:var(--blush)}
+.next svg{width:1.1rem;height:1.1rem;transform:rotate(-90deg)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.25rem;border-top:1px solid var(--line);color:var(--soft);font-size:.94rem;line-height:1.35}
+.foot p{margin:0}
 .item{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:.9rem;min-height:3.6rem;padding:.7rem 1.25rem;color:inherit;text-decoration:none;list-style:none}
+.row{display:flex;align-items:center;gap:.9rem;min-height:2.85rem;padding:.33rem 1.25rem;color:inherit;text-decoration:none;list-style:none}
 summary.row,a.row{cursor:pointer}
 summary.row::-webkit-details-marker{display:none}
 summary.row:hover,a.row:hover{background:var(--blush)}
 .row .name{flex:1;min-width:0;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .row small{display:block;font-size:.88rem;font-weight:400;color:var(--soft)}
-.row .num{font:400 1.75rem/1 var(--display)}
+.row .num{font-weight:700;font-size:1.3rem;line-height:1;color:var(--rose-deep)}
 .row>svg{width:1.2rem;height:1.2rem;color:var(--soft)}
 summary .chev{transition:transform .15s}
 details[open]>summary .chev{transform:rotate(180deg)}
 details[open]>summary{background:var(--blush)}
 .body{padding:1rem 1.25rem 1.4rem}
 .body>:last-child{margin-bottom:0}
-.body p{max-width:34rem}
-.body h3{margin:1.6em 0 .6em;font:400 1.25rem/1.2 var(--display);color:var(--rose-deep)}
+.body p,.body li{max-width:34rem;font-size:1.06rem;line-height:1.6}
+.body .all{padding-left:.85rem;border-left:4px solid var(--rose);font-weight:700}
+.body h3{margin:1.6em 0 .6em;font:700 1.2rem/1.25 var(--text);color:var(--rose-deep)}
 .body h3:first-child{margin-top:0}
 .body ul{margin:0 0 1em;padding-left:1.2rem}
 .body li{margin-bottom:.7rem}
@@ -115,7 +143,20 @@ details[open]>summary{background:var(--blush)}
 /* link lists */
 .list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .list li{border-top:1px solid var(--line)}
-.church{display:block;width:min(20rem,86%);height:auto;margin:0 auto;padding:1.8rem 0 1.5rem}
+.church{display:block;width:min(10.5rem,46%);height:auto;margin:0 auto;padding:.6rem 0 .3rem}
+.address{margin:0 0 .55rem;text-align:center;line-height:1.35}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.trio a{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .3rem;color:var(--ink);font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
+.trio a+a{border-left:1px solid var(--line)}
+.trio svg{color:var(--rose-deep)}
+.trio small{font-size:.82rem;font-weight:400;color:var(--soft)}
+.trio a:hover,.pairs a:hover{background:var(--blush)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;border-bottom:1px solid var(--line)}
+.pairs a{display:flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.5rem .7rem .5rem 1.25rem;box-shadow:0 0 0 1px var(--line);color:var(--ink);font-weight:700;line-height:1.2;text-decoration:none}
+.pairs svg{color:var(--rose-deep)}
+.follow{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.3rem;padding:.25rem 1.25rem}
+.follow a{display:inline-flex;align-items:center;min-height:2.6rem;font-weight:700}
+#connect-info{border-bottom:1px solid var(--line)}
 .form{display:block;width:calc(100% + 2.5rem);height:1080px;margin:0 -1.25rem;border:0}
 @media (min-width:30rem){.form{height:980px}}
 /* Tithe.ly scrolls inside itself, so it fills the screen above the tabs and leaves the next row in sight. */
@@ -123,11 +164,13 @@ details[open]>summary{background:var(--blush)}
 .prayer{font-weight:700}
 
 /* tab bar */
-.tabs{position:fixed;z-index:3;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;z-index:3;inset:auto 0 0;background:var(--rainbow) top/100% 4px no-repeat #fff;padding-top:4px;padding-bottom:env(safe-area-inset-bottom)}
 .tabs div{display:flex;max-width:40rem;margin:0 auto}
 .tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;height:var(--tabs);
-  color:var(--soft);font-size:clamp(11px,.78rem,15px);line-height:1.2;text-decoration:none;border-top:3px solid transparent}
-.tabs a[aria-current]{color:var(--rose-deep);font-weight:700;border-top-color:var(--rose-deep)}
+  color:var(--soft);font-size:clamp(11px,.78rem,15px);line-height:1.2;text-decoration:none}
+.tabs svg{width:min(3.4rem,88%);height:1.8rem;padding:.15rem 0;border-radius:1rem}
+.tabs a[aria-current]{color:var(--rose-deep);font-weight:700}
+.tabs a[aria-current] svg{background:#f3dad8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -142,6 +185,7 @@ details[open]>summary{background:var(--blush)}
   <symbol id="i-video" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM10 9v6l5-3z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.300"/><path d="M2.800 19.500c.3-3.800 2.900-6 6.200-6s5.900 2.200 6.200 6M15.500 5a3.200 3.200 0 0 1 0 6.200M17.800 14c2 .8 3.200 2.700 3.400 5.500"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M3 7h11.500v10H3zM14.500 10.800 21 7.500v9l-6.500-3.300"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M8 5h11v11M19 5 5 19"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2 1.500a12 12 0 0 0 5 5l1.500-2 5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4Z"/></symbol>
@@ -152,32 +196,35 @@ details[open]>summary{background:var(--blush)}
   <main>
     <section data-view="home">
       <div class="brand"><img src="assets/logo.png" width="900" height="149" alt="Grace United Methodist Church"></div>
-      <div class="hero" id="hero"></div>
-      <nav class="tiles" id="tiles" aria-label="Shortcuts"></nav>
-      <div class="block" id="news" hidden><h2>Announcements</h2><ul class="news"></ul></div>
-      <div class="everyone">
-        <h2>Grace is for everyone</h2>
-        <p>No matter where you are on your life journey, we welcome you! We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say “we welcome everyone,” that means <strong>everyone</strong>!</p>
+      <div class="hero">
+        <svg class="paint" viewBox="0 0 600 58" preserveAspectRatio="none" aria-hidden="true"><path fill="#ef3778" d="M0 0H100V41L94 41L90 42L83 43L77 43L70 46L66 42L60 36L56 43L50 42L41 33L37 30L30 33L24 38L15 35L9 39L0 39Z"/><path fill="#f79b41" d="M99 0H200V24L196 24L187 17L183 23L179 28L170 24L163 26L156 29L150 24L141 25L137 24L133 29L129 23L122 24L118 24L111 32L104 29L100 26Z"/><path fill="#f8db3c" d="M199 0H300V26L297 26L293 28L284 33L277 26L270 32L264 36L260 44L251 38L247 44L240 37L236 41L227 34L218 41L212 44L206 37L200 39Z"/><path fill="#76c47a" d="M299 0H400V19L395 19L386 21L379 25L375 33L371 37L362 35L356 35L350 34L344 33L337 29L331 28L325 23L316 16L307 17L300 17Z"/><path fill="#69a4d9" d="M399 0H500V35L497 35L493 34L489 41L482 39L478 40L472 39L465 36L459 28L453 32L446 29L442 32L433 35L429 39L423 34L419 37L410 36L406 42L400 35Z"/><path fill="#5d50a2" d="M499 0H600V38L598 38L589 42L580 38L571 36L567 29L563 37L559 37L550 41L546 43L542 40L533 35L524 30L517 32L511 27L504 22L500 27Z"/></svg>
+        <div id="hero"></div>
       </div>
+      <dl class="times" id="times" aria-label="Sunday morning"></dl>
+      <details id="news" hidden><summary class="row"><span class="name">Announcements</span><span class="count"></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary><ul class="news"></ul></details>
+      <details class="everyone">
+        <summary><h2>Grace is for <span class="rainbow">EVERYONE!</span></h2>
+        <p>No matter where you are on your life journey, we welcome you! <u>Read more</u></p></summary>
+        <p>We affirm and celebrate your commitment to embrace life, just as Jesus first welcomed us all. So, when we say “we welcome everyone,” that means <strong class="rainbow">EVERYONE!</strong></p>
+      </details>
     </section>
 
     <section data-view="bulletin" hidden>
-      <div class="head" id="bhead"></div>
-      <div class="tools">
-        <span>Text size</span>
+      <div class="bhead">
+        <div id="bhead"></div>
         <button id="smaller" aria-label="Smaller text">A</button>
         <button id="larger" class="big" aria-label="Larger text">A</button>
-        <button id="all" aria-pressed="false">Open all</button>
       </div>
+      <nav class="parts" id="parts" aria-label="Parts of the service"></nav>
       <div id="order"></div>
+      <div class="foot"><p>Lines with a bar beside them are spoken together.</p><button id="all" aria-pressed="false">Open all</button></div>
     </section>
 
     <section data-view="prayer" hidden>
       <div class="head">
         <h1>How can we pray for you?</h1>
-        <p>Share a joy or a concern with your church family.</p>
       </div>
-      <div class="pad" id="prayer"></div>
+      <div class="pad" id="prayer-links"></div>
       <div class="block">
         <h2>The Lord’s Prayer</h2>
         <p class="prayer">Our Father, who art in heaven,<br>hallowed be thy name; thy kingdom come;<br>thy will be done on earth as it is in heaven.<br>Give us this day our daily bread;<br>and forgive us our trespasses<br>as we forgive those who trespass against us;<br>and lead us not into temptation, but deliver us from evil.<br>For thine is the kingdom, and the power,<br>and the glory forever. Amen.</p>
@@ -187,22 +234,22 @@ details[open]>summary{background:var(--blush)}
     <section data-view="give" hidden>
       <div class="head"><h1>Give</h1></div>
       <div id="giving"></div>
-      <ul class="list" id="give"></ul>
+      <div id="give-info"></div>
+      <ul class="list" id="give-links"></ul>
       <div class="block"><p>Thank you for your generous giving and continued support. You can also give in person during worship.</p></div>
     </section>
 
     <section data-view="connect" hidden>
       <img class="church" src="assets/church.png" width="720" height="408" alt="Drawing of the Grace United Methodist Church building">
-      <ul class="list">
-        <li><a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=Grace+United+Methodist+Church%2C+3555+McFarland+Road%2C+Rockford%2C+IL+61114" target="_blank" rel="noopener"><svg><use href="#i-connect"/></svg><span class="name">3555 McFarland Road<small>Rockford, IL 61114</small></span></a></li>
-        <li><a class="row" href="tel:+18156374561"><svg><use href="#i-phone"/></svg><span class="name">815-637-4561<small>Church office</small></span></a></li>
-        <li><a class="row" href="mailto:office-graceumcrockford@comcast.net"><svg><use href="#i-mail"/></svg><span class="name">Email the office<small>office-graceumcrockford@comcast.net</small></span></a></li>
-      </ul>
-      <ul class="list" id="connect" style="border-top:0"></ul>
-      <div class="block">
-        <h2>Our mission</h2>
-        <p>As Grace United Methodist Church family, we form disciples of Jesus Christ, who are empowered by the Holy Spirit, and we <strong>Love Boldly, Serve Joyfully, and Lead Courageously</strong> in our local communities and worldwide connections.</p>
+      <p class="address">3555 McFarland Road, Rockford, IL 61114</p>
+      <div class="trio">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Grace+United+Methodist+Church%2C+3555+McFarland+Road%2C+Rockford%2C+IL+61114" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-connect"/></svg>Directions<small>Open the map</small></a>
+        <a href="tel:+18156374561"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call<small>815-637-4561</small></a>
+        <a href="mailto:office-graceumcrockford@comcast.net"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email<small>Church office</small></a>
       </div>
+      <div id="connect-info"></div>
+      <nav class="pairs" id="connect-links" aria-label="Church links"></nav>
+      <nav class="follow" id="follow" aria-label="Find us online"></nav>
     </section>
   </main>
 
@@ -244,6 +291,10 @@ details[open]>summary{background:var(--blush)}
     .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([\s\S]+?)\*/g, '<em>$1</em>')
     .replace(/\(\d{3}\)\s?\d{3}-\d{4}/g, p => `<a href="tel:+1${p.replace(/\D/g, '')}" style="white-space:nowrap">${p}</a>`)
+    // the six words of the mission statement, and EVERYONE, wear the banner's colors
+    .replace(/\b(Love)\s+(Boldly)(,?\s+)(Serve)\s+(Joyfully)(,?\s+and\s+)(Lead)\s+(Courageously)\b/i,
+      '<b class="r1">$1</b> <b class="r2">$2</b>$3<b class="r3">$4</b> <b class="r4">$5</b>$6<b class="r5">$7</b> <b class="r6">$8</b>')
+    .replace(/\bEVERYONE\b!?/g, '<b class="rainbow">$&</b>')
     .replace(/\n/g, '<br>');
 
   /* ---------- bulletin.md ---------- */
@@ -277,7 +328,7 @@ details[open]>summary{background:var(--blush)}
       const h = t.match(/^####\s+(.+)$/);
       if (h) return `<h3>${inline(h[1])}</h3>`;
       const v = t.match(/^(\d+)\.\s+([\s\S]+)/);
-      return v ? `<p class="verse"><b class="v">${v[1]}</b>${inline(v[2])}</p>` : `<p>${inline(t)}</p>`;
+      return v ? `<p class="verse"><b class="v">${v[1]}</b>${inline(v[2])}</p>` : `<p${/^\*\*(?:(?!\*\*)[\s\S])+\*\*$/.test(t) ? ' class="all"' : ''}>${inline(t)}</p>`;
     }).join('');
   }
 
@@ -357,24 +408,41 @@ details[open]>summary{background:var(--blush)}
     const ref = b.meta.scripture || '';
     $('#hero').innerHTML = `<p class="when">${esc([whenLabel(date), b.meta.date].filter(Boolean).join(' · '))}</p>
       <h1>${esc(b.meta.message || b.title)}</h1><p>${esc(ref.replace(/-/g, '–'))}</p>
-      <div class="actions"><a class="btn" href="#bulletin">Open the bulletin</a><span id="live">${live}</span></div>
-      <p class="weekly">Sunday worship is at 10:00 AM, in person and online.</p>`;
-    $('#bhead').innerHTML = `<h1>${esc(b.title || 'Sunday worship')}</h1><p>${esc(b.meta.date || '')}</p>
-      <p>Tap a line to open its words. Lines in <strong>bold</strong> are spoken together.</p>`;
-    $('#order').innerHTML = b.parts.map(p =>
-      `<section class="part">${p.name ? `<h2>${esc(p.name)}</h2>` : ''}${p.items.map(itemHTML).join('')}</section>`).join('');
+      <div class="actions"><a class="btn" href="#bulletin">Open the bulletin</a><span id="live">${live}</span></div>`;
+    $('#bhead').innerHTML = `<h1>${esc(b.title || 'Sunday worship')}</h1><p>${esc(b.meta.date || '')}</p>`;
+    // One part of the service at a time, so each fits a phone screen.
+    const next = i => b.parts[i + 1] ? `<button class="next" data-part="${i + 1}">Next: ${esc(b.parts[i + 1].name)}${icon('chev')}</button>` : '';
+    $('#order').innerHTML = b.parts.map((p, i) =>
+      `<section class="part" aria-label="${esc(p.name)}">${p.items.map(itemHTML).join('')}${next(i)}</section>`).join('');
+    $('#parts').innerHTML = b.parts.map((p, i) => `<button data-part="${i}">${esc(p.name)}</button>`).join('');
+    $('#parts').hidden = b.parts.length < 2;
+    showPart(0);
     const news = b.parts.flatMap(p => p.items).find(i => /announcement/i.test(i.name));
     const list = news ? blocks(news.lines).filter(t => /^[-•]\s/.test(t)).flatMap(bullets) : [];
     $('#news').hidden = !list.length;
+    $('#news .count').textContent = list.length;
     $('#news ul').innerHTML = list.map(l => `<li>${inline(l)}</li>`).join('');
+  }
+  function showPart(n) {
+    document.querySelectorAll('.part').forEach((p, i) => p.hidden = i !== n);
+    document.querySelectorAll('#parts button').forEach((t, i) => i === n ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-part]');
+    if (t) { showPart(+t.dataset.part); scrollTo(0, 0); }
+  });
+  function drawInfo(b) {
+    const items = n => (b.parts.find(p => p.name.toLowerCase() === n) || {items: []}).items;
+    $('#times').innerHTML = items('sunday').map(i => `<div><dt>${esc(i.name)}</dt><dd>${esc(i.detail)}</dd></div>`).join('');
+    $('#give-info').innerHTML = items('give').map(itemHTML).join('');
+    $('#connect-info').innerHTML = items('connect').map(itemHTML).join('');
   }
   let live = '';                                // "Watch live" button, from links.md
   function drawLinks(l) {
     live = (l.live || []).map(v => `<a class="btn" ${attrs(v.url)}>${icon('video')}${esc(v.text)}</a>`).join('');
     if ($('#live')) $('#live').innerHTML = live;
-    $('#tiles').innerHTML = (l.home || []).map(t => `<a ${attrs(t.url)}>${icon(t.icon)}${esc(t.text)}</a>`).join('');
     // A Google Form is shown right here; any other address stays a button.
-    $('#prayer').innerHTML = (l.prayer || []).map(p => /^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(p.url)
+    $('#prayer-links').innerHTML = (l.prayer || []).map(p => /^https:\/\/docs\.google\.com\/forms\/.+\/viewform/.test(p.url)
       ? `<iframe class="form" title="${esc(p.text)}" loading="lazy" src="${esc(p.url.replace(/\?.*$/, ''))}?embedded=true"></iframe><p><a ${attrs(p.url)}>Open the form in a new tab</a></p>`
       : `<a class="btn" ${attrs(p.url)}>${esc(p.text)}${icon('link')}</a>`).join(' ');
     // After Submit, Google shows its thank-you note at the top of the form, so go back up to it.
@@ -382,12 +450,13 @@ details[open]>summary{background:var(--blush)}
       let loads = 0;
       f.addEventListener('load', () => { if (loads++) scrollTo(0, f.getBoundingClientRect().top + scrollY - 16); });
     });
-    $('#give').innerHTML = (l.give || []).map(linkRow).join('');
+    $('#give-links').innerHTML = (l.give || []).map(linkRow).join('');
     // A Tithe.ly address is also shown right here. It needs the slash before "?": without it Tithe.ly answers with an http address, which browsers block.
     const church = (l.give || []).map(g => g.url.match(/^https:\/\/tithe\.ly\/give\/?\?c=(\d+)/)).find(Boolean);
     $('#giving').innerHTML = church ? `<iframe class="giving" title="Give online with Tithe.ly" loading="lazy" allow="payment" src="https://tithe.ly/give/?c=${church[1]}"></iframe>` : '';
     $('[data-view="give"] .head').hidden = !!church;
-    $('#connect').innerHTML = (l.connect || []).map(linkRow).join('');
+    $('#connect-links').innerHTML = (l.connect || []).map(t => `<a ${attrs(t.url)}>${icon(t.icon)}${esc(t.text)}</a>`).join('');
+    $('#follow').innerHTML = (l.follow || []).map(t => `<a ${attrs(t.url)}>${esc(t.text)}</a>`).join('');
   }
 
   /* window.GRACE_FILES lets a one-file preview carry the text with it */
@@ -402,7 +471,7 @@ details[open]>summary{background:var(--blush)}
     const msg = 'The bulletin did not load. Check your connection, then reload this page.';
     $('#hero').innerHTML = `<h1>Welcome to Grace</h1><p>${msg}</p><div class="actions"><span id="live">${live}</span></div>`;
     $('#bhead').innerHTML = `<h1>Bulletin</h1><p>${msg}</p>`;
-    $('.tools').hidden = true;
+    document.querySelectorAll('.bhead button, .parts, .foot').forEach(x => x.hidden = true);
   });
   read('links.md').then(parseLinks).then(drawLinks).catch(e => {
     console.error(e);
@@ -410,17 +479,27 @@ details[open]>summary{background:var(--blush)}
     drawLinks({prayer: [{text: 'Send a prayer request', url: SITE + '/prayers'}], give: site, connect: site});
   });
 
+  read('info.md').then(parseBulletin).then(drawInfo).catch(e => console.error(e));
+
   /* ---------- screens ---------- */
   const views = [...document.querySelectorAll('[data-view]')];
+  const place = {};                             // where each screen was left, so people come back to the same line
+  let now = '';
   function show() {
     const want = location.hash.slice(1);
     const id = views.some(v => v.dataset.view === want) ? want : 'home';
     views.forEach(v => v.hidden = v.dataset.view !== id);
     document.querySelectorAll('.tabs a').forEach(a =>
       a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    scrollTo(0, 0);
+    if (now) place[now] = left;
+    now = id;
+    scrollTo(0, left = place[id] || 0);
   }
+  let left = 0;
+  addEventListener('scroll', () => { left = scrollY; }, {passive: true});
   addEventListener('hashchange', show); show();
+  // Tapping the tab you are already on goes back to the top.
+  $('.tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash === '#' + now) scrollTo(0, 0); });
 
   /* ---------- church website popups ----------
      The embed code on the church website answers "hello" and then opens the popup the app asks for.

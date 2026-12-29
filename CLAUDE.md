@@ -1,6 +1,6 @@
 # Notes for updating this app
 
-The format of `bulletin.md` and `links.md` is in `README.md`. These are the pastor's standing choices for the weekly bulletin.
+The format of `bulletin.md`, `links.md` and `info.md` is in `README.md`. These are the pastor's standing choices for the weekly bulletin.
 
 ## Every week
 
@@ -25,6 +25,16 @@ The format of `bulletin.md` and `links.md` is in `README.md`. These are the past
 
 - One tap should reach the thing itself. The prayer form and Tithe.ly are shown inside the app, and Join on Zoom opens the
   meeting. Do not link to a church website page that only holds another button.
+
+## Design
+
+- Rose and charcoal from the church logo are the base. The rainbow from the homepage banner is the accent: the painted edge
+  on Home, the thin line above the tabs, EVERYONE!, and the six words Love Boldly, Serve Joyfully, Lead Courageously.
+- Bright rainbow colors are for shapes only. Words use the deeper versions (`--r1` to `--r6`), which have a contrast of at
+  least 4.5 to 1 on white.
+- Each screen should fit a phone without scrolling until someone opens a line: about 604 pixels tall and 390 wide inside the
+  church website. The prayer form and an opened line are the exceptions.
+- Home has no buttons that repeat the tabs at the bottom.
 
 ## Keep in mind
 
