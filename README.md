@@ -12,6 +12,9 @@ There is nothing to install or build: GitHub Pages serves these files as they ar
 
 ## Update the bulletin each week
 
+Every Friday around 6 PM Central, a scheduled task copies that Sunday's Run Sheet into the app. It keeps anything you changed by
+hand. You can still edit the bulletin yourself at any time:
+
 1. Open `bulletin.md` on GitHub and click the pencil (Edit).
 2. Replace the text with this week's order, using the format below.
 3. Click **Commit changes**. The app shows the new bulletin a few minutes later.

@@ -23,6 +23,32 @@ The format of `bulletin.md`, `links.md` and `info.md` is in `README.md`. These a
 - Commit to `main`. GitHub Pages publishes it, and the church website's `/app` and `/bulletin` pages show it in an iframe.
   Keep both pages working: older QR codes point to `/bulletin`.
 
+## Friday update
+
+Every Friday evening a scheduled task brings the app up to date with the Run Sheet for the Sunday two days later. The pastor
+asked for it, so it commits and pushes to `main` without asking.
+
+1. Pull first. Work out the date of the coming Sunday in Central time.
+2. Find the Run Sheet titled exactly `Run Sheet - January 10th, 2027` (that Sunday's date). Drive's search also returns other
+   dates, so compare the title and the date at the top of the document. Skip "Copy of ..." files, which hold only titles, and
+   sheets with a time in the title, which are for other services. If it is not in the folder itself, look in its subfolders.
+3. If there is no such Run Sheet, change nothing and tell the pastor.
+4. Read the whole document and update `bulletin.md` by the rules under "Every week":
+   - **The app still shows an earlier Sunday.** Start a new bulletin from the Run Sheet. Carry over only the Mission Statement,
+     the Grace-Style Welcome and the wording of the standing titles. Clear last week's birthdays, announcements, quoted
+     words and names. Use the name of that Sunday in the United Methodist calendar as the title.
+   - **The app already shows the coming Sunday.** Change only what is different, line by line.
+5. Keep what the pastor changed by hand. `git log -p bulletin.md` shows every change since the last commit whose message starts
+   with `Run Sheet:`. (For January 3, 2027, count from `6ff98de`.) All of those are the pastor's wishes, whoever's name is on the
+   commit: some were typed on GitHub and some were asked for in chat. If the Run Sheet says something else on one of those
+   lines, the app's words stay, and the report names the difference.
+6. A blank in the Run Sheet never erases words already in the app for that Sunday.
+7. Hymns: add the words when they are in the public domain or the Run Sheet holds them. Otherwise leave the words out, so the app
+   shows the number, and say so in the report.
+8. Check the result on a phone-sized screen, commit as `Run Sheet: January 10, 2027`, push, and confirm it is live.
+9. Never change the Run Sheet or anything else on Drive.
+10. Report in Korean: what was added, what was kept because the pastor had changed it, and what is still blank.
+
 ## Links
 
 - One tap should reach the thing itself. The prayer form and Tithe.ly are shown inside the app, and Join on Zoom opens the
