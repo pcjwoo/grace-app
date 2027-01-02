@@ -85,6 +85,8 @@ and lead us not into temptation, but deliver us from evil.
 For thine is the kingdom, and the power,
 and the glory forever. Amen.**
 
+### Special Music - Choir Anthem “For All the Blessings of the Year” by Lloyd Larson
+
 ### Scripture Reading - Matthew 2:1-12 (NRSVue)
 
 1 In the time of King Herod, after Jesus was born in Bethlehem of Judea, magi from the east came to Jerusalem, 2 asking, “Where is the child who has been born king of the Jews? For we observed his star in the east and have come to pay him homage.” 3 When King Herod heard this, he was frightened, and all Jerusalem with him, 4 and calling together all the chief priests and scribes of the people, he inquired of them where the Messiah was to be born. 5 They told him, “In Bethlehem of Judea, for so it has been written by the prophet:
@@ -259,6 +261,18 @@ Child of Bethlehem, your grace draws the whole world to you. Together, we offer 
 ## We Go Forth
 
 ### Announcements
+
+- Today is **Food Pantry Sunday**. Every $1 donated buys $8 of food!
+- **NEW STUDY!** Faith Explorers will be starting *Christian Ethics: An Essential Guide* by Robin Lovin on Mondays @ 12:00 via ZOOM.
+- Help take down the **Christmas decorations** on Sat, Jan 9th @ 9:00
+- Reminder: **Online registration forms** for Youth Group / Sunday School must be filled out by January 10th by a parent/guardian.
+- Additionally, the online registration form and payment for the Jan. 24th **Ice Hogs Youth Outing** (6th grade+) is also due on Jan.10th.
+- Grace will be hosting **LifeLine Screening** on Thurs, Jan 14th. Call (800)-324-9458 to schedule an appointment (code HABCQ127).
+- The Missions Committee is hosting a **Potato Bar** after worship on January 17th. Sign up to donate toppings on the table by the office.
+- Save the Date: the next **Dinner & Documentary** will be Jan. 21 @ 5:30. Bring a sack dinner, watch a short film and discuss.
+- Want to serve as an **Usher, Greeter, Liturgist, or Communion Helper** in 2027? Sign up on the easel in the narthex.
+- **Giving Envelopes** are available. They do not have names on them this year, so please add your giving number (found on statement).
+- Note: If you purchased a **Christmas poinsettia**, please take them home to enjoy after today’s service.
 
 ### Closing Hymn - UMH 238 - Angels We Have Heard on High
 
